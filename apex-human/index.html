@@ -10,118 +10,137 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="apple-touch-icon" href="./icon-192.svg" />
-  <title>APEX HUMAN — PWA</title>
+  <title>APEX HUMAN</title>
   <style>
-    :root { --bg:#090d16; --surface:#111827; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#f97316; }
+    :root { --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#f97316; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:48px; }
-    header { position:sticky; top:0; background:rgba(9,13,22,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; }
+    header { position:sticky; top:0; z-index:20; background:rgba(9,13,22,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
     .brand { display:flex; align-items:center; gap:10px; }
-    .badge { width:36px; height:36px; border-radius:10px; background:var(--accent); color:#090d16; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:12px; }
+    .badge { background:var(--accent); color:#090d16; font-weight:900; font-size:12px; padding:7px 9px; border-radius:10px; }
     main { max-width:680px; margin:0 auto; padding:14px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; }
     .muted { color:var(--muted); font-size:12px; }
-    .row-between { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .btn { background:#1f2937; color:var(--text); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
-    .btn-primary { background:var(--accent); border-color:var(--accent); color:#090d16; font-weight:800; }
-    .btn-sm { padding:6px 10px; font-size:11px; }
-    label { display:block; font-size:11px; color:var(--muted); font-weight:700; margin:8px 0 4px; }
-    input, select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:10px; font-size:13px; }
-    .pill { display:inline-block; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(255,255,255,0.06); border:1px solid var(--border); }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+    .chip { padding:7px 11px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:800; font-size:12px; cursor:pointer; }
+    .chip.active { background:var(--accent); border-color:var(--accent); color:#090d16; }
+    .block { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:11px; margin-top:8px; }
+    .btn { background:var(--surface-2); color:var(--text); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#090d16; }
+    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(17,24,39,0.96); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:9px 4px calc(9px + env(safe-area-inset-bottom)); }
+    .nav-btn { background:none; border:none; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
+    .nav-btn.active { color:var(--accent); }
+    .timer-big { font-size:42px; font-weight:900; text-align:center; margin:8px 0; }
+    input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; font-size:13px; }
   </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <div class="badge">AH</div>
-    <div>
-      <div style="font-weight:900; font-size:15px;">APEX HUMAN</div>
-      <div class="muted">Total Athlete OS · 60 min</div>
-    </div>
+    <div><div style="font-weight:900;font-size:15px;">APEX HUMAN</div><div class="muted">Sesión 60 min · Adaptativa</div></div>
   </div>
-  <button class="btn btn-sm btn-primary" id="installBtn" style="display:none;" onclick="installPwa()">Instalar</button>
+  <div class="chips" id="levelChips" style="margin:0;"></div>
 </header>
 <main>
-  <div class="card">
-    <div class="row-between">
-      <span class="pill">PWA Instalable</span>
-      <span class="muted" id="swStatus">Verificando caché...</span>
+  <section id="tab-plan">
+    <div class="card">
+      <strong style="font-size:13px;">Días disponibles esta semana</strong>
+      <div class="chips" id="dayChips"></div>
+      <div class="chips" id="daySelector" style="margin-top:10px;"></div>
     </div>
-    <p style="margin:10px 0 0; font-size:13px; line-height:1.5;">Sistema integral de entrenamiento: fuerza, gimnásticos, Luka Moves, Skrypnik y Kristov Shark.</p>
-    <div id="installHint" class="muted" style="margin-top:8px;">En Android/Chrome: menú ⋮ → <strong>Instalar aplicación</strong>. En iPhone/Safari: Compartir → <strong>Añadir a pantalla de inicio</strong>.</div>
-  </div>
-  
-  <div class="card" id="appContent"></div>
+    <div class="card" id="sessionCard"></div>
+  </section>
+  <section id="tab-timer" style="display:none;">
+    <div class="card" style="text-align:center;">
+      <div class="muted">CRONÓMETRO DEL BOX</div>
+      <div class="timer-big" id="timerDisp">00:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startTimer()">Iniciar</button>
+        <button class="btn" onclick="pauseTimer()">Pausa</button>
+        <button class="btn" onclick="resetTimer()">Reset</button>
+        <button class="btn" onclick="setTimer(600)">EMOM 10'</button>
+        <button class="btn" onclick="setTimer(720)">AMRAP 12'</button>
+      </div>
+    </div>
+  </section>
+  <section id="tab-rm" style="display:none;">
+    <div class="card">
+      <strong>1RM y Escala (kg)</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <div><div class="muted">Back Squat</div><input id="rmSq" type="number" onchange="saveRm()" /></div>
+        <div><div class="muted">Deadlift</div><input id="rmDl" type="number" onchange="saveRm()" /></div>
+        <div><div class="muted">Clean & Jerk</div><input id="rmCj" type="number" onchange="saveRm()" /></div>
+        <div><div class="muted">Snatch</div><input id="rmSn" type="number" onchange="saveRm()" /></div>
+      </div>
+    </div>
+  </section>
 </main>
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showTab('plan',this)">🏋️ Sesión</button>
+  <button class="nav-btn" onclick="showTab('timer',this)">⏱️ Timer</button>
+  <button class="nav-btn" onclick="showTab('rm',this)">📊 1RM</button>
+</nav>
 <script>
-let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById("installBtn").style.display = "inline-flex";
-});
-async function installPwa(){
-  if(!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  document.getElementById("installBtn").style.display = "none";
-}
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js").then(()=>{
-    document.getElementById("swStatus").textContent = "Lista offline";
-  }).catch(()=>{
-    document.getElementById("swStatus").textContent = "Modo web";
-  });
-}
-const STORAGE_KEY = "suite_state_apex_human";
-const todayIso = () => new Date().toISOString().split("T")[0];
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-  date: todayIso(),
-  profile: { sex:"male", age:46, height:165, weight:87, activity:1.55, goal:"cut" },
-  logs: {}
+const DAYS = ["L","M","X","J","V","S","D"];
+const MODE = "apex";
+const KEY = "suite_train_" + MODE;
+let st = JSON.parse(localStorage.getItem(KEY)||"null") || {
+  level: "INT",
+  avail: [true,true,false,true,true,true,false],
+  activeDay: 0,
+  rm: {sq:120,dl:150,cj:85,sn:65}
 };
-function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function ensureDay(d){
-  if(!state.logs[d]) state.logs[d] = { desayuno:[], comida:[], merienda:[], cena:[], notes:"" };
-  return state.logs[d];
-}
-function calcMifflin(){
-  const {sex,age,height,weight,activity,goal} = state.profile;
-  const bmr = Math.round(10*weight + 6.25*height - 5*age + (sex==="male"?5:-161));
-  const tdee = Math.round(bmr * Number(activity));
-  const delta = goal==="cut"?-350:(goal==="bulk"?250:0);
-  return { bmr, tdee, target: Math.max(1200, tdee+delta) };
+function save(){ localStorage.setItem(KEY,JSON.stringify(st)); }
+function showTab(id,btn){ ["plan","timer","rm"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+function buildSession(idx){
+  const pct = st.level==="RX"?0.8:st.level==="INT"?0.72:0.6;
+  const pullWarm = "BikeErg 3' + World's Greatest Stretch + Band Pull-Aparts 2x15 + Rotaciones externas + Scap Pull-Ups 2x6 + Active Hang";
+  const baseWarm = "Remo/Bike 4' + Movilidad cadera/T-spine + Sentadillas aire + Activación escapular";
+  const plans = [
+    {t:"Fuerza & Tirón Seguro",w:pullWarm,b:[["Fuerza",`Back Squat 5x4 @ ${Math.round(st.rm.sq*pct)} kg`],["Skill","Strict Pull-Ups / Anillas (escalado N1-N4, sin dolor)"],["Metcon","12' AMRAP: 12 Cal Bike + 8 Chest-to-Bar/Remada + 10 Wall Balls"]]},
+    {t:"Halterofilia & Core",w:baseWarm,b:[["Técnica",`Clean & Jerk 6x2 @ ${Math.round(st.rm.cj*pct)} kg`],["Kinetix","Luka Moves Beast Flow + Nikolay Skrypnik compresión 3x20s"],["Metcon","EMOM 15': 15 KB Swings + 12 Box Step-Ups + 30s Hollow"]]},
+    {t:"Tracción Pesada & Grappling",w:pullWarm,b:[["Fuerza",`Deadlift 4x4 @ ${Math.round(st.rm.dl*pct)} kg`],["Grappling","Kristov Shark cambios de nivel + sprawls + isométricos cuello"],["Metcon","3 Rondas: 400m Run + 15 DB Thrusters + 10 Toes-to-Bar"]]},
+    {t:"Híbrido & Motor",w:pullWarm,b:[["Snatch",`Power Snatch 5x3 @ ${Math.round(st.rm.sn*pct)} kg`],["Kinetix","Handstand balance / Pike compressions (N1-N7)"],["Metcon","For Time: 50-40-30-20 DU/Saltos + Sit-Ups"]]},
+    {t:"Fuerza Superior & Flujo",w:pullWarm,b:[["Empuje","Strict Press + Ring Dips controlados"],["Flujo","Luka Moves transiciones suelo + movilidad cápsula hombro"],["Metcon","20' Zona 2-3: Remo + Farmer Carry + Dead Hang descompresión"]]},
+    {t:"Cardio Técnico",w:baseWarm,b:[["Motor","BikeErg / Remo intervalos 8x(45s fuerte / 45s suave)"],["Movilidad","Thoracic openers + cadera 90/90"]]},
+    {t:"Recuperación Activa",w:"Caminata 20-30 min + respiración nasal",b:[["Movilidad","Estiramientos suaves + descarga escapular"]]}
+  ];
+  return plans[idx%plans.length];
 }
 function render(){
-  const el = document.getElementById("appContent");
-  if("apex-human" === "macro-forge"){
-    const m = calcMifflin();
-    const day = ensureDay(state.date);
-    const all = [...day.desayuno,...day.comida,...day.merienda,...day.cena];
-    const kcal = Math.round(all.reduce((s,x)=>s+(Number(x.kcal)||0),0));
-    const p = Math.round(all.reduce((s,x)=>s+(Number(x.p)||0),0));
-    const c = Math.round(all.reduce((s,x)=>s+(Number(x.c)||0),0));
-    const f = Math.round(all.reduce((s,x)=>s+(Number(x.f)||0),0));
-    el.innerHTML = `
-      <div class="row-between"><strong>Resumen (${state.date})</strong><span class="pill">${kcal} / ${m.target} kcal</span></div>
-      <div class="muted" style="margin-top:6px;">TMB: ${m.bmr} kcal · Mantenimiento: ${m.tdee} kcal · P:${p}g · C:${c}g · G:${f}g</div>
-      <div style="margin-top:10px;">${all.length ? all.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${x.name}</strong> <span class="muted">(${x.amountLabel||""})</span> — ${Math.round(x.kcal)} kcal</div>`).join("") : '<div class="muted">Sin registros hoy. Usa la cámara o Pegar JSON manual.</div>'}</div>
-    `;
-    renderApiStatus();
-  } else {
-    const day = ensureDay(state.date);
-    el.innerHTML = `
-      <div class="row-between"><strong>Sesión del día (${state.date})</strong><span class="pill">60 min</span></div>
-      <label for="noteInp">Notas / Sensaciones / Escapular</label>
-      <input id="noteInp" value="${day.notes || ""}" placeholder="Ej: Calentamiento hombro OK, 1RM ajustado..." onchange="ensureDay(state.date).notes=this.value;save();" />
-      <div class="muted" style="margin-top:10px;">Incluido: calentamiento escapular previo a tracciones en barra, escalado N1–N7 y persistencia local.</div>
-    `;
+  const lc = document.getElementById("levelChips");
+  lc.innerHTML = ["RX","INT","SCA"].map(l=>`<button class="chip ${st.level===l?"active":""}" onclick="st.level='${l}';save();render();">${l}</button>`).join("");
+  const dc = document.getElementById("dayChips");
+  dc.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[i]=!st.avail[i];save();render();">${d}</button>`).join("");
+  const ds = document.getElementById("daySelector");
+  ds.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};render();">${d} ${st.avail[i]?"":"(Desc.)"}</button>`).join("");
+  const sc = document.getElementById("sessionCard");
+  if(!st.avail[st.activeDay]){
+    sc.innerHTML = `<strong>Día de descanso (${DAYS[st.activeDay]})</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar hoy.</div>`;
+    return;
   }
+  const p = buildSession(st.activeDay);
+  sc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${DAYS[st.activeDay]} · ${p.t}</strong><span class="chip active">${st.level}</span></div>`+
+    `<div class="block"><div class="muted">CALENTAMIENTO (CON ESCÁPULA/HOMBRO)</div><div style="font-size:13px;margin-top:4px;">${p.w}</div></div>`+
+    p.b.map(x=>`<div class="block"><div class="muted">${x[0].toUpperCase()}</div><div style="font-size:13px;margin-top:4px;">${x[1]}</div></div>`).join("");
 }
-
-render();
+let sec=0, iv=null;
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+function setTimer(s){ pauseTimer(); sec=s; timerDisp.textContent=fmt(sec); }
+function startTimer(){ if(iv)return; iv=setInterval(()=>{ sec++; timerDisp.textContent=fmt(sec); },1000); }
+function pauseTimer(){ clearInterval(iv); iv=null; }
+function resetTimer(){ pauseTimer(); sec=0; timerDisp.textContent="00:00"; }
+function loadRm(){ rmSq.value=st.rm.sq; rmDl.value=st.rm.dl; rmCj.value=st.rm.cj; rmSn.value=st.rm.sn; }
+function saveRm(){ st.rm={sq:Number(rmSq.value)||120,dl:Number(rmDl.value)||150,cj:Number(rmCj.value)||85,sn:Number(rmSn.value)||65}; save(); render(); }
+loadRm(); render();
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
