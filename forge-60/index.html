@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FORGE 60" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <title>FORGE 60 — PWA</title>
+  <style>
+    :root { --bg:#090d16; --surface:#111827; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:48px; }
+    header { position:sticky; top:0; background:rgba(9,13,22,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .badge { width:36px; height:36px; border-radius:10px; background:var(--accent); color:#090d16; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:12px; }
+    main { max-width:680px; margin:0 auto; padding:14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .row-between { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .btn { background:#1f2937; color:var(--text); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-weight:700; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#090d16; font-weight:800; }
+    .btn-sm { padding:6px 10px; font-size:11px; }
+    label { display:block; font-size:11px; color:var(--muted); font-weight:700; margin:8px 0 4px; }
+    input, select { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:9px 10px; border-radius:10px; font-size:13px; }
+    .pill { display:inline-block; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(255,255,255,0.06); border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="badge">F60</div>
+    <div>
+      <div style="font-weight:900; font-size:15px;">FORGE 60</div>
+      <div class="muted">Hybrid & CrossFit · Días dinámicos</div>
+    </div>
+  </div>
+  <button class="btn btn-sm btn-primary" id="installBtn" style="display:none;" onclick="installPwa()">Instalar</button>
+</header>
+<main>
+  <div class="card">
+    <div class="row-between">
+      <span class="pill">PWA Instalable</span>
+      <span class="muted" id="swStatus">Verificando caché...</span>
+    </div>
+    <p style="margin:10px 0 0; font-size:13px; line-height:1.5;">Programación híbrida de 60 min con días adaptables, %1RM, escalado N1-N4 y calentamiento escapular.</p>
+    <div id="installHint" class="muted" style="margin-top:8px;">En Android/Chrome: menú ⋮ → <strong>Instalar aplicación</strong>. En iPhone/Safari: Compartir → <strong>Añadir a pantalla de inicio</strong>.</div>
+  </div>
+  
+  <div class="card" id="appContent"></div>
+</main>
+<script>
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBtn").style.display = "inline-flex";
+});
+async function installPwa(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("installBtn").style.display = "none";
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js").then(()=>{
+    document.getElementById("swStatus").textContent = "Lista offline";
+  }).catch(()=>{
+    document.getElementById("swStatus").textContent = "Modo web";
+  });
+}
+const STORAGE_KEY = "suite_state_forge_60";
+const todayIso = () => new Date().toISOString().split("T")[0];
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  date: todayIso(),
+  profile: { sex:"male", age:46, height:165, weight:87, activity:1.55, goal:"cut" },
+  logs: {}
+};
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function ensureDay(d){
+  if(!state.logs[d]) state.logs[d] = { desayuno:[], comida:[], merienda:[], cena:[], notes:"" };
+  return state.logs[d];
+}
+function calcMifflin(){
+  const {sex,age,height,weight,activity,goal} = state.profile;
+  const bmr = Math.round(10*weight + 6.25*height - 5*age + (sex==="male"?5:-161));
+  const tdee = Math.round(bmr * Number(activity));
+  const delta = goal==="cut"?-350:(goal==="bulk"?250:0);
+  return { bmr, tdee, target: Math.max(1200, tdee+delta) };
+}
+function render(){
+  const el = document.getElementById("appContent");
+  if("forge-60" === "macro-forge"){
+    const m = calcMifflin();
+    const day = ensureDay(state.date);
+    const all = [...day.desayuno,...day.comida,...day.merienda,...day.cena];
+    const kcal = Math.round(all.reduce((s,x)=>s+(Number(x.kcal)||0),0));
+    const p = Math.round(all.reduce((s,x)=>s+(Number(x.p)||0),0));
+    const c = Math.round(all.reduce((s,x)=>s+(Number(x.c)||0),0));
+    const f = Math.round(all.reduce((s,x)=>s+(Number(x.f)||0),0));
+    el.innerHTML = `
+      <div class="row-between"><strong>Resumen (${state.date})</strong><span class="pill">${kcal} / ${m.target} kcal</span></div>
+      <div class="muted" style="margin-top:6px;">TMB: ${m.bmr} kcal · Mantenimiento: ${m.tdee} kcal · P:${p}g · C:${c}g · G:${f}g</div>
+      <div style="margin-top:10px;">${all.length ? all.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;"><strong>${x.name}</strong> <span class="muted">(${x.amountLabel||""})</span> — ${Math.round(x.kcal)} kcal</div>`).join("") : '<div class="muted">Sin registros hoy. Usa la cámara o Pegar JSON manual.</div>'}</div>
+    `;
+    renderApiStatus();
+  } else {
+    const day = ensureDay(state.date);
+    el.innerHTML = `
+      <div class="row-between"><strong>Sesión del día (${state.date})</strong><span class="pill">60 min</span></div>
+      <label for="noteInp">Notas / Sensaciones / Escapular</label>
+      <input id="noteInp" value="${day.notes || ""}" placeholder="Ej: Calentamiento hombro OK, 1RM ajustado..." onchange="ensureDay(state.date).notes=this.value;save();" />
+      <div class="muted" style="margin-top:10px;">Incluido: calentamiento escapular previo a tracciones en barra, escalado N1–N7 y persistencia local.</div>
+    `;
+  }
+}
+
+render();
+</script>
+</body>
+</html>
