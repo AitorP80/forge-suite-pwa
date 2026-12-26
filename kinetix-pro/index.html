@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KINETIX PRO" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
-  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>KINETIX PRO</title>
   <style>
     :root { --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b82f6; }
@@ -31,114 +31,225 @@
     .nav-btn { background:none; border:none; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
     .nav-btn.active { color:var(--accent); }
     .timer-big { font-size:42px; font-weight:900; text-align:center; margin:8px 0; }
-    input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; font-size:13px; }
+    .ex { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; }
+    .ex:last-child { border-bottom:none; }
+    .dose { color:var(--accent); font-weight:800; white-space:nowrap; }
+    .pillar { font-size:11px; font-weight:900; letter-spacing:.06em; }
+    svg.fig { width:100%; max-width:300px; display:block; margin:0 auto; }
   </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <div class="badge">KP</div>
-    <div><div style="font-weight:900;font-size:15px;">KINETIX PRO</div><div class="muted">Sesión 60 min · Adaptativa</div></div>
+    <div><div style="font-weight:900;font-size:15px;">KINETIX PRO</div><div class="muted">Calistenia · Movilidad · Estiramientos</div></div>
   </div>
   <div class="chips" id="levelChips" style="margin:0;"></div>
 </header>
 <main>
   <section id="tab-plan">
     <div class="card">
-      <strong style="font-size:13px;">Días disponibles esta semana</strong>
+      <strong style="font-size:13px;">Pilares Kinetix</strong>
+      <div class="muted" style="margin-top:6px;line-height:1.55;">
+        🌊 <strong>Luka Moves</strong> — flujo contemporáneo y locomoción animal.<br>
+        🤸 <strong>Nikolay Skrypnik</strong> — compresión e invertidas.<br>
+        🦈 <strong>Kristov Shark</strong> — acondicionamiento explosivo para grappling/combate.<br>
+        Base común: calistenia progresiva, movilidad y estiramientos en cada sesión.
+      </div>
+    </div>
+    <div class="card">
+      <strong style="font-size:13px;">Semana del bloque</strong>
+      <div class="chips" id="weekChips"></div>
+      <strong style="font-size:13px;display:block;margin-top:12px;">Duración de la sesión</strong>
+      <div class="chips" id="durChips"></div>
+      <strong style="font-size:13px;display:block;margin-top:12px;">Días disponibles esta semana</strong>
       <div class="chips" id="dayChips"></div>
       <div class="chips" id="daySelector" style="margin-top:10px;"></div>
     </div>
     <div class="card" id="sessionCard"></div>
   </section>
+
+  <section id="tab-sim" style="display:none;">
+    <div class="card">
+      <strong>Simulador biomecánico</strong>
+      <div class="muted" style="margin-top:4px;">Fotogramas clave de los patrones del día. Elige un patrón y reproduce la secuencia.</div>
+      <div class="chips" id="simChips"></div>
+      <div id="simStage" style="margin-top:10px;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+        <button class="btn btn-primary" onclick="playSim()">▶ Reproducir</button>
+        <button class="btn" onclick="stopSim()">⏸ Pausa</button>
+      </div>
+      <div class="muted" id="simCue" style="text-align:center;margin-top:8px;"></div>
+    </div>
+  </section>
+
   <section id="tab-timer" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div class="muted">CRONÓMETRO DEL BOX</div>
+      <div class="muted">REPRODUCTOR DE ENTRENAMIENTO</div>
       <div class="timer-big" id="timerDisp">00:00</div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <div class="muted" id="timerLabel">Cronómetro libre o intervalos de trabajo/descanso</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
         <button class="btn btn-primary" onclick="startTimer()">Iniciar</button>
         <button class="btn" onclick="pauseTimer()">Pausa</button>
         <button class="btn" onclick="resetTimer()">Reset</button>
-        <button class="btn" onclick="setTimer(600)">EMOM 10'</button>
-        <button class="btn" onclick="setTimer(720)">AMRAP 12'</button>
-      </div>
-    </div>
-  </section>
-  <section id="tab-rm" style="display:none;">
-    <div class="card">
-      <strong>1RM y Escala (kg)</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <div><div class="muted">Back Squat</div><input id="rmSq" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Deadlift</div><input id="rmDl" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Clean & Jerk</div><input id="rmCj" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Snatch</div><input id="rmSn" type="number" onchange="saveRm()" /></div>
+        <button class="btn" onclick="intervals(40,20,8)">40/20 ×8</button>
+        <button class="btn" onclick="intervals(30,30,10)">30/30 ×10</button>
+        <button class="btn" onclick="intervals(45,15,12)">45/15 ×12</button>
       </div>
     </div>
   </section>
 </main>
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showTab('plan',this)">🏋️ Sesión</button>
+  <button class="nav-btn active" onclick="showTab('plan',this)">🤸 Sesión</button>
+  <button class="nav-btn" onclick="showTab('sim',this)">🦴 Simulador</button>
   <button class="nav-btn" onclick="showTab('timer',this)">⏱️ Timer</button>
-  <button class="nav-btn" onclick="showTab('rm',this)">📊 1RM</button>
 </nav>
 <script>
 const DAYS = ["L","M","X","J","V","S","D"];
-const MODE = "kinetix";
-const KEY = "suite_train_" + MODE;
+const KEY = "suite_train_kinetix_v2";
 let st = JSON.parse(localStorage.getItem(KEY)||"null") || {
-  level: "INT",
+  level: 2, week: 1, dur: 60,
   avail: [true,true,false,true,true,true,false],
-  activeDay: 0,
-  rm: {sq:120,dl:150,cj:85,sn:65}
+  activeDay: 0
 };
 function save(){ localStorage.setItem(KEY,JSON.stringify(st)); }
-function showTab(id,btn){ ["plan","timer","rm"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
-function buildSession(idx){
-  const pct = st.level==="RX"?0.8:st.level==="INT"?0.72:0.6;
-  const pullWarm = "BikeErg 3' + World's Greatest Stretch + Band Pull-Aparts 2x15 + Rotaciones externas + Scap Pull-Ups 2x6 + Active Hang";
-  const baseWarm = "Remo/Bike 4' + Movilidad cadera/T-spine + Sentadillas aire + Activación escapular";
-  const plans = [
-    {t:"Fuerza & Tirón Seguro",w:pullWarm,b:[["Fuerza",`Back Squat 5x4 @ ${Math.round(st.rm.sq*pct)} kg`],["Skill","Strict Pull-Ups / Anillas (escalado N1-N4, sin dolor)"],["Metcon","12' AMRAP: 12 Cal Bike + 8 Chest-to-Bar/Remada + 10 Wall Balls"]]},
-    {t:"Halterofilia & Core",w:baseWarm,b:[["Técnica",`Clean & Jerk 6x2 @ ${Math.round(st.rm.cj*pct)} kg`],["Kinetix","Luka Moves Beast Flow + Nikolay Skrypnik compresión 3x20s"],["Metcon","EMOM 15': 15 KB Swings + 12 Box Step-Ups + 30s Hollow"]]},
-    {t:"Tracción Pesada & Grappling",w:pullWarm,b:[["Fuerza",`Deadlift 4x4 @ ${Math.round(st.rm.dl*pct)} kg`],["Grappling","Kristov Shark cambios de nivel + sprawls + isométricos cuello"],["Metcon","3 Rondas: 400m Run + 15 DB Thrusters + 10 Toes-to-Bar"]]},
-    {t:"Híbrido & Motor",w:pullWarm,b:[["Snatch",`Power Snatch 5x3 @ ${Math.round(st.rm.sn*pct)} kg`],["Kinetix","Handstand balance / Pike compressions (N1-N7)"],["Metcon","For Time: 50-40-30-20 DU/Saltos + Sit-Ups"]]},
-    {t:"Fuerza Superior & Flujo",w:pullWarm,b:[["Empuje","Strict Press + Ring Dips controlados"],["Flujo","Luka Moves transiciones suelo + movilidad cápsula hombro"],["Metcon","20' Zona 2-3: Remo + Farmer Carry + Dead Hang descompresión"]]},
-    {t:"Cardio Técnico",w:baseWarm,b:[["Motor","BikeErg / Remo intervalos 8x(45s fuerte / 45s suave)"],["Movilidad","Thoracic openers + cadera 90/90"]]},
-    {t:"Recuperación Activa",w:"Caminata 20-30 min + respiración nasal",b:[["Movilidad","Estiramientos suaves + descarga escapular"]]}
-  ];
-  return plans[idx%plans.length];
+function showTab(id,btn){ ["plan","sim","timer"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); if(id==="sim") renderSim(); }
+
+/* Escalado: N1 base, N2 intermedio, N3 avanzado, N4 élite.
+   La semana añade progresión: S1 técnica, S2 volumen, S3 intensidad, S4 descarga/test. */
+const WEEK_NOTE = {1:"Semana 1 · Técnica: rangos limpios, sin prisa, RPE 6-7.",
+                   2:"Semana 2 · Volumen: +1 serie o +15% de tiempo en cada bloque.",
+                   3:"Semana 3 · Intensidad: variante más dura o menos descanso, RPE 8-9.",
+                   4:"Semana 4 · Descarga y test: mitad de volumen, mide tu mejor marca en invertida/compresión."};
+function dose(base){ // base = [N1,N2,N3,N4]
+  let d = base[st.level-1];
+  if(st.week===2 && /^\d+s$/.test(d)) d = Math.round(parseInt(d)*1.15/5)*5 + "s";
+  if(st.week===4 && /^\d+s$/.test(d)) d = Math.max(10, Math.round(parseInt(d)/2/5)*5) + "s";
+  return d;
 }
+function rounds(){ return st.dur<=30?2:st.dur<=45?3:st.dur<=60?4:5; }
+
+/* Cada día: pilar principal + calistenia + movilidad/estiramientos siempre. */
+const PLANS = [
+ {t:"Flujo & Locomoción", pillar:"🌊 LUKA MOVES", blocks:[
+   ["Movilidad de entrada",[["Respiración 90/90 + gato-vaca",["1'","1'","1'","1'"]],["Cadera 90/90 con rotaciones",["6/lado","8/lado","10/lado","10/lado"]],["World's Greatest Stretch",["4/lado","5/lado","6/lado","6/lado"]]]],
+   ["Locomoción animal",[["Bear crawl (oso) adelante/atrás",["20 m","30 m","40 m","40 m"]],["Crab walk (cangrejo)",["15 m","20 m","30 m","30 m"]],["Beast to crab transitions",["6","8","10","12"]],["Ape walk lateral",["10 m/lado","15 m/lado","20 m/lado","20 m/lado"]]]],
+   ["Flujo contemporáneo",[["Wave unload → beast → crab reach",["4","6","8","10"]],["Underswitch con pausa",["6","8","10","12"]],["Flow libre encadenado",["1'","90s","2'","2'"]]]],
+   ["Estiramientos de cierre",[["Pancake asistido",["45s","60s","75s","90s"]],["Couch stretch",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Pecho en marco de puerta",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ ]},
+ {t:"Compresión & Invertidas", pillar:"🤸 NIKOLAY SKRYPNIK", blocks:[
+   ["Movilidad de entrada",[["Muñecas: círculos, flexión y extensión con carga parcial",["1'","1'","1'","1'"]],["Hombro: dislocates con banda/palo",["10","12","15","15"]],["Flexión de cadera activa de pie",["8/lado","10/lado","12/lado","12/lado"]]]],
+   ["Compresión",[["Pike compression lifts (sentado)",["6","8","10","12"]],["Straddle compression lifts",["6","8","10","12"]],["L-sit / tuck sit en suelo",["10s","20s","30s","40s"]],["Pancake activo con alcance",["30s","45s","60s","75s"]]]],
+   ["Invertidas",[["Wall handstand (pecho a pared)",["20s","30s","45s","60s"]],["Shoulder taps en pared",["6","10","14","18"]],["Pike push-ups",["5","8","10","12"]],["Handstand libre / con compañero",["10s","20s","30s","45s"]]]],
+   ["Estiramientos de cierre",[["Isquios: pike pasivo",["60s","75s","90s","90s"]],["Dorsal en pared / child pose",["45s","60s","75s","90s"]],["Antebrazo flexores/extensores",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ ]},
+ {t:"Descanso activo", pillar:"🧘 MOVILIDAD", blocks:[
+   ["Movilidad suave",[["Caminata nasal",["15'","20'","25'","30'"]],["Movilidad articular completa (CARs)",["5/articulación","5/articulación","8/articulación","8/articulación"]],["Estiramientos largos: cadera, isquios, dorsal, pecho",["30s c/u","45s c/u","60s c/u","60s c/u"]]]]
+ ]},
+ {t:"Explosivo Grappling", pillar:"🦈 KRISTOV SHARK", blocks:[
+   ["Movilidad de entrada",[["Skipping + cambios de dirección",["1'","1'","90s","90s"]],["Cuello isométrico 4 direcciones",["10s c/u","15s c/u","20s c/u","20s c/u"]],["Cadera: rockbacks + 90/90",["6/lado","8/lado","10/lado","10/lado"]]]],
+   ["Acondicionamiento explosivo",[["Sprawls con salto",["6","8","10","12"]],["Cambios de nivel + penetration step",["6/lado","8/lado","10/lado","12/lado"]],["Turkish get-up (peso ligero)",["3/lado","4/lado","5/lado","5/lado"]],["Bear hug carry / sandbag carry",["20 m","30 m","40 m","40 m"]]]],
+   ["Calistenia de agarre y tirón",[["Dominadas estrictas / remo en anillas",["5","8","10","12"]],["Dead hang",["20s","30s","45s","60s"]],["Toalla hang / agarre alterno",["10s","20s","30s","40s"]]]],
+   ["Estiramientos de cierre",[["Piriforme / glúteo",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Flexor de cadera con alcance",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Respiración diafragmática tumbado",["1'","90s","2'","2'"]]]]
+ ]},
+ {t:"Calistenia Fuerza", pillar:"💪 CALISTENIA", blocks:[
+   ["Movilidad de entrada",[["Escápulas: protracción/retracción en cuadrupedia",["8","10","12","12"]],["Hombro: band pull-aparts",["12","15","20","20"]],["Sentadilla profunda con pausa",["30s","45s","60s","60s"]]]],
+   ["Empuje",[["Flexiones (variante según nivel)",["8","12","15","20"]],["Fondos en paralelas/anillas",["5","8","10","12"]],["Pike push-ups / HSPU pared",["4","6","8","10"]]]],
+   ["Tirón",[["Dominadas / remo horizontal",["5","8","10","12"]],["Remo en anillas pies elevados",["6","10","12","15"]],["Face pulls con banda",["12","15","20","20"]]]],
+   ["Pierna y core",[["Sentadilla búlgara",["6/lado","8/lado","10/lado","12/lado"]],["Nordic curl asistido / slider leg curl",["4","6","8","10"]],["Hollow hold",["20s","30s","45s","60s"]]]],
+   ["Estiramientos de cierre",[["Pecho y bíceps en pared",["30s/lado","45s/lado","60s/lado","60s/lado"]],["Cuádriceps de pie",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ ]},
+ {t:"Flujo + Invertidas (mixto)", pillar:"🌊🤸 LUKA × SKRYPNIK", blocks:[
+   ["Movilidad de entrada",[["Muñecas y hombros (rutina corta)",["1'","1'","1'","1'"]],["Cadera 90/90 + pancake dinámico",["6/lado","8/lado","10/lado","10/lado"]]]],
+   ["Flujo con invertida",[["Beast → underswitch → crab",["4","6","8","10"]],["Kick-up a pared desde flujo",["4","6","8","10"]],["Cartwheel / rondada suave",["4/lado","6/lado","8/lado","8/lado"]]]],
+   ["Compresión y control",[["L-sit / V-sit progresión",["10s","20s","30s","40s"]],["Straddle press negatives",["3","4","5","6"]]]],
+   ["Estiramientos de cierre",[["Split frontal asistido",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Puente / extensión torácica",["20s","30s","45s","60s"]]]]
+ ]},
+ {t:"Recuperación & Estiramientos", pillar:"🧘 MOVILIDAD", blocks:[
+   ["Estiramientos largos",[["Pancake + pike alternos",["60s","90s","2'","2'"]],["Couch stretch + piriforme",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Dorsal, pecho y cuello",["30s c/u","45s c/u","60s c/u","60s c/u"]],["Respiración y descarga",["2'","3'","4'","5'"]]]]
+ ]}
+];
+
 function render(){
-  const lc = document.getElementById("levelChips");
-  lc.innerHTML = ["RX","INT","SCA"].map(l=>`<button class="chip ${st.level===l?"active":""}" onclick="st.level='${l}';save();render();">${l}</button>`).join("");
-  const dc = document.getElementById("dayChips");
-  dc.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[i]=!st.avail[i];save();render();">${d}</button>`).join("");
-  const ds = document.getElementById("daySelector");
-  ds.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};render();">${d} ${st.avail[i]?"":"(Desc.)"}</button>`).join("");
+  document.getElementById("levelChips").innerHTML = [1,2,3,4].map(n=>`<button class="chip ${st.level===n?"active":""}" onclick="st.level=${n};save();render();">N${n}</button>`).join("");
+  document.getElementById("weekChips").innerHTML = [1,2,3,4].map(n=>`<button class="chip ${st.week===n?"active":""}" onclick="st.week=${n};save();render();">S${n}</button>`).join("")+
+    `<div class="muted" style="width:100%;margin-top:4px;">${WEEK_NOTE[st.week]}</div>`;
+  document.getElementById("durChips").innerHTML = [30,45,60,90].map(n=>`<button class="chip ${st.dur===n?"active":""}" onclick="st.dur=${n};save();render();">${n}'</button>`).join("");
+  document.getElementById("dayChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[${i}]=!st.avail[${i}];save();render();">${d}</button>`).join("");
+  document.getElementById("daySelector").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};save();render();">${d} ${st.avail[i]?"":"(Desc.)"}</button>`).join("");
   const sc = document.getElementById("sessionCard");
   if(!st.avail[st.activeDay]){
-    sc.innerHTML = `<strong>Día de descanso (${DAYS[st.activeDay]})</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar hoy.</div>`;
+    sc.innerHTML = `<strong>Día de descanso (${DAYS[st.activeDay]})</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar hoy. La movilidad suave de la sesión de recuperación siempre suma.</div>`;
     return;
   }
-  const p = buildSession(st.activeDay);
-  sc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${DAYS[st.activeDay]} · ${p.t}</strong><span class="chip active">${st.level}</span></div>`+
-    `<div class="block"><div class="muted">CALENTAMIENTO (CON ESCÁPULA/HOMBRO)</div><div style="font-size:13px;margin-top:4px;">${p.w}</div></div>`+
-    p.b.map(x=>`<div class="block"><div class="muted">${x[0].toUpperCase()}</div><div style="font-size:13px;margin-top:4px;">${x[1]}</div></div>`).join("");
+  const p = PLANS[st.activeDay];
+  sc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${DAYS[st.activeDay]} · ${p.t}</strong><span class="chip active">N${st.level} · ${st.dur}'</span></div>
+    <div class="pillar" style="color:var(--accent);margin-top:4px;">${p.pillar}</div>
+    <div class="muted" style="margin-top:4px;">${rounds()} rondas por bloque principal · descanso 45-90s entre series · ajusta la variante a tu nivel N${st.level}.</div>`+
+    p.blocks.map(b=>`<div class="block"><div class="muted" style="font-weight:900;">${b[0].toUpperCase()}</div>`+
+      b[1].map(e=>`<div class="ex"><span>${e[0]}</span><span class="dose">${dose(e[1])}</span></div>`).join("")+`</div>`).join("")+
+    `<button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="showTab('timer',document.querySelectorAll('.nav-btn')[2]);intervals(40,20,${rounds()*2});">▶ Reproducir sesión (intervalos 40/20)</button>`;
 }
-let sec=0, iv=null;
+
+/* --- Simulador biomecánico: fotogramas clave con figura articulada --- */
+const SIMS = {
+  "Beast / Bear": {cue:"Cadera baja, rodillas a 2 cm del suelo, empuja el suelo y avanza cruzado (mano-pie contrarios).",
+    frames:[[50,30,50,55,30,80,70,80],[50,32,48,57,25,80,68,80],[50,30,52,55,32,80,75,80],[50,32,50,57,28,80,70,80]]},
+  "Crab Reach": {cue:"Desde cangrejo, eleva cadera y alcanza atrás con un brazo; mirada sigue la mano.",
+    frames:[[50,25,50,55,30,85,70,85],[55,28,52,55,30,85,70,85],[62,30,55,58,30,85,70,85],[55,28,52,55,30,85,70,85]]},
+  "Handstand": {cue:"Manos a ancho de hombros, empuja fuerte, costillas dentro, glúteo activo: línea recta muñeca-cadera-talón.",
+    frames:[[50,85,50,55,35,15,65,15],[50,85,50,55,42,12,58,12],[50,85,50,55,48,10,52,10],[50,85,50,55,42,12,58,12]]},
+  "Pike Compression": {cue:"Pierna recta, flexión activa de cadera sin redondear la lumbar; eleva y aguanta 2s arriba.",
+    frames:[[35,70,35,45,35,90,35,90],[35,70,38,45,55,75,55,75],[35,70,40,45,70,62,70,62],[35,70,38,45,55,75,55,75]]},
+  "Sprawl": {cue:"Cadera atrás y abajo, pecho al suelo sin caer, recupera de pie en guardia.",
+    frames:[[50,20,50,50,35,90,65,90],[50,35,55,60,30,90,70,90],[50,60,60,75,25,90,75,90],[50,35,55,60,30,90,70,90]]}
+};
+let simName = "Beast / Bear", simFrame = 0, simIv = null;
+function figSVG(f){
+  const [hx,hy,sx,sy,lhx,lhy,rhx,rhy] = f;
+  return `<svg class="fig" viewBox="0 0 100 100">
+    <line x1="5" y1="92" x2="95" y2="92" stroke="#263147" stroke-width="1.5"/>
+    <circle cx="${hx}" cy="${hy}" r="6" fill="none" stroke="#f3f4f6" stroke-width="2.5"/>
+    <line x1="${hx}" y1="${hy+6}" x2="${sx}" y2="${sy}" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="${sx}" y1="${sy}" x2="${lhx}" y2="${lhy}" stroke="#f3f4f6" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="${sx}" y1="${sy}" x2="${rhx}" y2="${rhy}" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="${hx}" y1="${hy+6}" x2="${lhx-8}" y2="92" stroke="#f3f4f6" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="${hx}" y1="${hy+6}" x2="${rhx+8}" y2="92" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+function renderSim(){
+  document.getElementById("simChips").innerHTML = Object.keys(SIMS).map(n=>`<button class="chip ${simName===n?"active":""}" onclick="simName='${n}';simFrame=0;renderSim();">${n}</button>`).join("");
+  document.getElementById("simStage").innerHTML = figSVG(SIMS[simName].frames[simFrame]);
+  document.getElementById("simCue").textContent = SIMS[simName].cue;
+}
+function playSim(){ stopSim(); simIv = setInterval(()=>{ simFrame=(simFrame+1)%SIMS[simName].frames.length; renderSim(); },650); }
+function stopSim(){ clearInterval(simIv); simIv=null; }
+
+/* --- Reproductor / cronómetro con intervalos y avisos --- */
+let sec=0, iv=null, mode="free", work=40, rest=20, left=0, phase="work";
 function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-function setTimer(s){ pauseTimer(); sec=s; timerDisp.textContent=fmt(sec); }
-function startTimer(){ if(iv)return; iv=setInterval(()=>{ sec++; timerDisp.textContent=fmt(sec); },1000); }
+function beep(f){ try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=f; o.connect(g); g.connect(ctx.destination); g.gain.value=0.15; o.start(); o.stop(ctx.currentTime+0.18);}catch(e){} if(navigator.vibrate) navigator.vibrate(120); }
+function show(){ document.getElementById("timerDisp").textContent=fmt(sec); }
+function intervals(w,r,n){ pauseTimer(); mode="int"; work=w; rest=r; left=n; phase="work"; sec=w;
+  document.getElementById("timerLabel").textContent=`Intervalos ${w}/${r} · quedan ${left} rondas · ¡A trabajar!`; show(); startTimer(); }
+function startTimer(){ if(iv)return; iv=setInterval(()=>{
+  if(mode==="free"){ sec++; show(); return; }
+  sec--; if(sec<=0){
+    if(phase==="work"){ phase="rest"; sec=rest; beep(440); document.getElementById("timerLabel").textContent=`Descanso · quedan ${left} rondas`; }
+    else { left--; if(left<=0){ pauseTimer(); sec=0; beep(880); document.getElementById("timerLabel").textContent="Sesión terminada. Estira y respira."; show(); return; }
+      phase="work"; sec=work; beep(880); document.getElementById("timerLabel").textContent=`¡A trabajar! · quedan ${left} rondas`; }
+  }
+  show();
+},1000); }
 function pauseTimer(){ clearInterval(iv); iv=null; }
-function resetTimer(){ pauseTimer(); sec=0; timerDisp.textContent="00:00"; }
-function loadRm(){ rmSq.value=st.rm.sq; rmDl.value=st.rm.dl; rmCj.value=st.rm.cj; rmSn.value=st.rm.sn; }
-function saveRm(){ st.rm={sq:Number(rmSq.value)||120,dl:Number(rmDl.value)||150,cj:Number(rmCj.value)||85,sn:Number(rmSn.value)||65}; save(); render(); }
-loadRm(); render();
+function resetTimer(){ pauseTimer(); mode="free"; sec=0; document.getElementById("timerLabel").textContent="Cronómetro libre o intervalos de trabajo/descanso"; show(); }
+
+render();
 </script>
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").then(reg=>reg.update()).catch(() => {});
   });
 }
 </script>
