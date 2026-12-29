@@ -10,47 +10,82 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
   <link rel="apple-touch-icon" href="./icon-192.svg" />
-  <title>FORGE 60</title>
+  <title>FORGE 60 — CrossFit Road to Rx</title>
   <style>
-    :root { --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#ef4444; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; }
-    header { position:sticky; top:0; z-index:20; background:rgba(9,13,22,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+    :root {
+      --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147;
+      --text:#f3f4f6; --muted:#9ca3af; --accent:#ef4444; --orange:#f97316;
+      --green:#10b981; --blue:#3b82f6; --yellow:#eab308;
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:88px; }
+    header { position:sticky; top:0; z-index:25; background:rgba(9,13,22,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:11px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .brand { display:flex; align-items:center; gap:10px; }
-    .badge { background:var(--accent); color:#090d16; font-weight:900; font-size:12px; padding:7px 9px; border-radius:10px; }
-    main { max-width:680px; margin:0 auto; padding:14px; }
+    .badge { background:linear-gradient(135deg,#ef4444,#f97316); color:#fff; font-weight:900; font-size:12px; padding:7px 9px; border-radius:10px; }
+    main { max-width:720px; margin:0 auto; padding:14px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; }
     .muted { color:var(--muted); font-size:12px; }
+    .row-between { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
-    .chip { padding:7px 11px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:800; font-size:12px; cursor:pointer; }
-    .chip.active { background:var(--accent); border-color:var(--accent); color:#090d16; }
-    .block { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:11px; margin-top:8px; }
+    .chip { padding:6px 10px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:800; font-size:11px; cursor:pointer; }
+    .chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .chip-level.active[data-lvl="Rx"] { background:#ef4444; border-color:#ef4444; }
+    .chip-level.active[data-lvl="INT"] { background:#f97316; border-color:#f97316; color:#090d16; }
+    .chip-level.active[data-lvl="ESC"] { background:#10b981; border-color:#10b981; color:#052e16; }
+    .block { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:11px 12px; margin-top:9px; border-left:4px solid var(--border); }
+    .block.b-warm { border-left-color:var(--blue); }
+    .block.b-gym { border-left-color:var(--orange); }
+    .block.b-str { border-left-color:var(--accent); }
+    .block.b-met { border-left-color:var(--green); }
+    .b-tag { font-size:10px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+    .b-warm .b-tag { color:var(--blue); }
+    .b-gym .b-tag { color:var(--orange); }
+    .b-str .b-tag { color:var(--accent); }
+    .b-met .b-tag { color:var(--green); }
+    .b-body { font-size:13px; line-height:1.5; margin-top:6px; white-space:pre-line; }
+    .alert-shoulder { background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.4); border-radius:10px; padding:8px 10px; font-size:11px; color:#fed7aa; margin-top:8px; line-height:1.45; }
     .btn { background:var(--surface-2); color:var(--text); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer; }
-    .btn-primary { background:var(--accent); border-color:var(--accent); color:#090d16; }
-    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(17,24,39,0.96); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:9px 4px calc(9px + env(safe-area-inset-bottom)); }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    label { display:block; font-size:11px; font-weight:700; color:var(--muted); margin:6px 0 3px; }
+    input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; font-size:13px; }
+    .timer-big { font-size:46px; font-weight:900; text-align:center; margin:10px 0; font-variant-numeric:tabular-nums; }
+    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(17,24,39,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:9px 4px calc(9px + env(safe-area-inset-bottom)); z-index:30; }
     .nav-btn { background:none; border:none; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
     .nav-btn.active { color:var(--accent); }
-    .timer-big { font-size:42px; font-weight:900; text-align:center; margin:8px 0; }
-    input { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; font-size:13px; }
+    .pct-pill { display:inline-block; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:3px 7px; font-size:11px; margin:3px 4px 0 0; }
   </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <div class="badge">F60</div>
-    <div><div style="font-weight:900;font-size:15px;">FORGE 60</div><div class="muted">Sesión 60 min · Adaptativa</div></div>
-  </div>
-  <div class="chips" id="levelChips" style="margin:0;"></div>
-</header>
-<main>
-  <section id="tab-plan">
-    <div class="card">
-      <strong style="font-size:13px;">Días disponibles esta semana</strong>
-      <div class="chips" id="dayChips"></div>
-      <div class="chips" id="daySelector" style="margin-top:10px;"></div>
+    <div>
+      <div style="font-weight:900;font-size:15px;">FORGE 60</div>
+      <div class="muted">CrossFit Road to Rx · 60 min</div>
     </div>
+  </div>
+  <div class="chips" style="margin:0;" id="globalLevelChips"></div>
+</header>
+
+<main>
+  <section id="tab-wod">
+    <div class="card">
+      <div class="row-between">
+        <strong style="font-size:13px;">Días disponibles (4/5 por defecto)</strong>
+        <div class="chips" style="margin:0;">
+          <button class="chip" onclick="applyPreset(4)">4d</button>
+          <button class="chip" onclick="applyPreset(5)">5d</button>
+          <button class="chip" onclick="applyPreset(3)">3d</button>
+        </div>
+      </div>
+      <div class="chips" id="dayAvailChips"></div>
+      <div class="chips" id="daySelectChips" style="margin-top:10px;"></div>
+    </div>
+
     <div class="card" id="sessionCard"></div>
   </section>
+
   <section id="tab-timer" style="display:none;">
     <div class="card" style="text-align:center;">
       <div class="muted">CRONÓMETRO DEL BOX</div>
@@ -61,85 +96,247 @@
         <button class="btn" onclick="resetTimer()">Reset</button>
         <button class="btn" onclick="setTimer(600)">EMOM 10'</button>
         <button class="btn" onclick="setTimer(720)">AMRAP 12'</button>
+        <button class="btn" onclick="setTimer(900)">AMRAP 15'</button>
       </div>
     </div>
   </section>
+
   <section id="tab-rm" style="display:none;">
     <div class="card">
-      <strong>1RM y Escala (kg)</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <div><div class="muted">Back Squat</div><input id="rmSq" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Deadlift</div><input id="rmDl" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Clean & Jerk</div><input id="rmCj" type="number" onchange="saveRm()" /></div>
-        <div><div class="muted">Snatch</div><input id="rmSn" type="number" onchange="saveRm()" /></div>
+      <div class="row-between">
+        <strong>Tus 1RM actuales (kg)</strong>
+        <span class="muted">Se recalculan los pesos en cada WOD</span>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div><label>Back Squat</label><input id="rm_bs" type="number" onchange="updateRm('bs',this.value)" /></div>
+        <div><label>Front Squat</label><input id="rm_fs" type="number" onchange="updateRm('fs',this.value)" /></div>
+        <div><label>Deadlift</label><input id="rm_dl" type="number" onchange="updateRm('dl',this.value)" /></div>
+        <div><label>Clean & Jerk</label><input id="rm_cj" type="number" onchange="updateRm('cj',this.value)" /></div>
+        <div><label>Power Clean</label><input id="rm_pc" type="number" onchange="updateRm('pc',this.value)" /></div>
+        <div><label>Snatch</label><input id="rm_sn" type="number" onchange="updateRm('sn',this.value)" /></div>
+        <div><label>Power Snatch</label><input id="rm_psn" type="number" onchange="updateRm('psn',this.value)" /></div>
+        <div><label>Strict Press</label><input id="rm_sp" type="number" onchange="updateRm('sp',this.value)" /></div>
+      </div>
+      <div class="block b-str" style="margin-top:12px;">
+        <div class="b-tag">Referencia rápida de %</div>
+        <div id="pctRef" style="margin-top:6px;"></div>
       </div>
     </div>
   </section>
 </main>
+
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showTab('plan',this)">🏋️ Sesión</button>
+  <button class="nav-btn active" onclick="showTab('wod',this)">🏋️ WOD</button>
   <button class="nav-btn" onclick="showTab('timer',this)">⏱️ Timer</button>
   <button class="nav-btn" onclick="showTab('rm',this)">📊 1RM</button>
 </nav>
+
 <script>
 const DAYS = ["L","M","X","J","V","S","D"];
-const MODE = "forge60";
-const KEY = "suite_train_" + MODE;
-let st = JSON.parse(localStorage.getItem(KEY)||"null") || {
-  level: "INT",
-  avail: [true,true,false,true,true,true,false],
+const KEY = "forge60_road_to_rx_v3";
+const DEFAULT_RM = { bs:130, fs:100, dl:150, cj:80, pc:75, sn:55, psn:50, sp:50 };
+
+let st = JSON.parse(localStorage.getItem(KEY) || "null") || {
+  level: "Rx",
+  avail: [true, true, false, true, true, true, false], // 5 días por defecto (4 o 5)
   activeDay: 0,
-  rm: {sq:120,dl:150,cj:85,sn:65}
+  rm: { ...DEFAULT_RM },
+  done: {}
 };
-function save(){ localStorage.setItem(KEY,JSON.stringify(st)); }
-function showTab(id,btn){ ["plan","timer","rm"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
-function buildSession(idx){
-  const pct = st.level==="RX"?0.8:st.level==="INT"?0.72:0.6;
-  const pullWarm = "BikeErg 3' + World's Greatest Stretch + Band Pull-Aparts 2x15 + Rotaciones externas + Scap Pull-Ups 2x6 + Active Hang";
-  const baseWarm = "Remo/Bike 4' + Movilidad cadera/T-spine + Sentadillas aire + Activación escapular";
-  const plans = [
-    {t:"Fuerza & Tirón Seguro",w:pullWarm,b:[["Fuerza",`Back Squat 5x4 @ ${Math.round(st.rm.sq*pct)} kg`],["Skill","Strict Pull-Ups / Anillas (escalado N1-N4, sin dolor)"],["Metcon","12' AMRAP: 12 Cal Bike + 8 Chest-to-Bar/Remada + 10 Wall Balls"]]},
-    {t:"Halterofilia & Core",w:baseWarm,b:[["Técnica",`Clean & Jerk 6x2 @ ${Math.round(st.rm.cj*pct)} kg`],["Kinetix","Luka Moves Beast Flow + Nikolay Skrypnik compresión 3x20s"],["Metcon","EMOM 15': 15 KB Swings + 12 Box Step-Ups + 30s Hollow"]]},
-    {t:"Tracción Pesada & Grappling",w:pullWarm,b:[["Fuerza",`Deadlift 4x4 @ ${Math.round(st.rm.dl*pct)} kg`],["Grappling","Kristov Shark cambios de nivel + sprawls + isométricos cuello"],["Metcon","3 Rondas: 400m Run + 15 DB Thrusters + 10 Toes-to-Bar"]]},
-    {t:"Híbrido & Motor",w:pullWarm,b:[["Snatch",`Power Snatch 5x3 @ ${Math.round(st.rm.sn*pct)} kg`],["Kinetix","Handstand balance / Pike compressions (N1-N7)"],["Metcon","For Time: 50-40-30-20 DU/Saltos + Sit-Ups"]]},
-    {t:"Fuerza Superior & Flujo",w:pullWarm,b:[["Empuje","Strict Press + Ring Dips controlados"],["Flujo","Luka Moves transiciones suelo + movilidad cápsula hombro"],["Metcon","20' Zona 2-3: Remo + Farmer Carry + Dead Hang descompresión"]]},
-    {t:"Cardio Técnico",w:baseWarm,b:[["Motor","BikeErg / Remo intervalos 8x(45s fuerte / 45s suave)"],["Movilidad","Thoracic openers + cadera 90/90"]]},
-    {t:"Recuperación Activa",w:"Caminata 20-30 min + respiración nasal",b:[["Movilidad","Estiramientos suaves + descarga escapular"]]}
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
+function rkg(val, pct){ return Math.round((val * pct) / 2.5) * 2.5; }
+
+const WARM_PULL = `1) Pulso (3'): BikeErg o Remo suave (RPE 4/10, sin fatigar agarre).
+2) Movilidad (3'): World's Greatest Stretch + rotaciones torácicas + thread the needle.
+3) Hombro & Escápula (4'): Band pull-aparts 2x15 + rotaciones externas con goma 2x12/lado + scap push-ups 2x10.
+4) Rampa en barra (4'): Scapular pulls 2x6 -> Active hang 2x15s -> 2-3 reps estrictas controladas.`;
+
+const WARM_PUSH = `1) Pulso (3'): BikeErg / Remo progresivo.
+2) Movilidad (3'): Muñecas + aperturas torácicas + sentadilla profunda asistida.
+3) Estabilidad hombro (4'): Face pulls con goma 2x15 + wall slides 2x10 + pike hold 2x15s.
+4) Rampa específica (4'): Press con pica/barra vacía + 2-3 negativas controladas.`;
+
+const WARM_LOWER = `1) Pulso (3'): Remo o BikeErg suave.
+2) Cadera y tobillo (4'): 90/90 switches + movilidad tobillo en pared + sentadilla goblet ligera.
+3) Core y escápula (3'): Dead bug 2x8/lado + dislocaciones con pica 2x10.
+4) Rampa barra (4'): Series de aproximación progresivas hasta el primer peso.`;
+
+function buildSessions(){
+  const rm = st.rm;
+  return [
+    {
+      title: "Día 1 · Fuerza Pull-Ups + Back Squat + Metcon",
+      focus: "Estrictos de tracción (4-5 -> 8+)",
+      shoulderAlert: "Hombro sensible: en el Metcon prioriza strict o kipping controlado sin entrar en butterfly si hay molestia (>2/10).",
+      warm: WARM_PULL,
+      gym: {
+        Rx: `• Strict Pull-Ups (lastre ligero o tempo 3s bajada): 5x3-4 (desc. 90s)\n• Progresión Bar Muscle-Up: 3x5 jumping BMU con transición rápida de cadera`,
+        INT: `• Strict Pull-Ups: 5x3 (mantener control escapular, desc. 90s)\n• Chest-to-Bar estrictos o con banda ligera: 3x4`,
+        ESC: `• Strict Pull-Ups con goma media/fuerte: 5x5\n• Remo en anillas con pies elevados: 3x8`
+      },
+      str: {
+        Rx: `Back Squat 5x4 @ ${rkg(rm.bs,0.80)} kg (80% de ${rm.bs} kg)`,
+        INT: `Back Squat 5x4 @ ${rkg(rm.bs,0.72)} kg (72% de ${rm.bs} kg)`,
+        ESC: `Back Squat 4x5 @ ${rkg(rm.bs,0.62)} kg (62% de ${rm.bs} kg)`
+      },
+      met: {
+        Rx: `AMRAP 12':\n• 12 Cal BikeErg / Remo\n• 8 Chest-to-Bar Pull-Ups\n• 10 Goblet / Barbell Thrusters (42.5 kg)`,
+        INT: `AMRAP 12':\n• 12 Cal BikeErg / Remo\n• 8 Pull-Ups estrictos/kipping\n• 10 Thrusters (35 kg)`,
+        ESC: `AMRAP 12':\n• 10 Cal BikeErg\n• 10 Ring Rows\n• 10 Thrusters (25 kg)`
+      }
+    },
+    {
+      title: "Día 2 · Dips en Anillas + Snatch + Motor",
+      focus: "Transición hacia Ring Muscle-Up",
+      shoulderAlert: "Protección de hombro: si en anillas hay molestia en la parte anterior, baja el rango o pasa a paralelas estrictas.",
+      warm: WARM_PUSH,
+      gym: {
+        Rx: `• Ring Support Hold (anillas bloqueadas hacia fuera): 4x20-25s\n• Negativas lentas de Ring Dips (4s bajada): 4x3 + 3x6 Parallel Dips`,
+        INT: `• Ring Support Hold (asistido con puntas si hace falta): 4x20s\n• Parallel Bar Dips estrictos: 4x5-6`,
+        ESC: `• Support Hold en paralelas: 4x25s\n• Fondos en cajón / goma en paralelas: 4x8`
+      },
+      str: {
+        Rx: `Power Snatch + Hang Snatch (1+1) x 5 series @ ${rkg(rm.sn,0.75)}–${rkg(rm.sn,0.82)} kg`,
+        INT: `Power Snatch 5x2 @ ${rkg(rm.psn,0.75)} kg`,
+        ESC: `Hang Power Snatch 5x3 @ ${rkg(rm.psn,0.60)} kg`
+      },
+      met: {
+        Rx: `EMOM 16':\nMin 1: 45 DU\nMin 2: 12 Toes-to-Bar\nMin 3: 10 Power Snatch (${rkg(rm.psn,0.65)} kg)\nMin 4: Descanso`,
+        INT: `EMOM 16':\nMin 1: 35 DU\nMin 2: 8 Toes-to-Bar\nMin 3: 8 Power Snatch (${rkg(rm.psn,0.55)} kg)\nMin 4: Descanso`,
+        ESC: `EMOM 16':\nMin 1: 45 Single Unders\nMin 2: 10 Hanging Knee Raises\nMin 3: 8 Hang Power Snatch (20-25 kg)\nMin 4: Descanso`
+      }
+    },
+    {
+      title: "Día 3 · Front Squat + Clean & Jerk + Core",
+      focus: "Fuerza de piernas y recepción",
+      shoulderAlert: "Hombro y Aquiles: si el salto molesta hoy, sustituye la comba por BikeErg/Remo.",
+      warm: WARM_LOWER,
+      gym: {
+        Rx: `• Toes-to-Bar estrictos (control de compresión): 4x5\n• L-Sit Tuck Hold en paralelas: 3x15-20s`,
+        INT: `• Toes-to-Bar con pausa en subida: 4x4-5\n• Hollow Hold: 3x35s`,
+        ESC: `• Hanging Knee Raises lentas: 4x8\n• Dead Bug controlado: 3x10/lado`
+      },
+      str: {
+        Rx: `Clean & Jerk: 6x1+1 @ ${rkg(rm.cj,0.78)}–${rkg(rm.cj,0.85)} kg\nFront Squat: 4x3 @ ${rkg(rm.fs,0.80)} kg`,
+        INT: `Power Clean + Push Jerk: 5x2 @ ${rkg(rm.pc,0.75)} kg\nFront Squat: 4x4 @ ${rkg(rm.fs,0.72)} kg`,
+        ESC: `Hang Power Clean + Push Press: 5x2 @ ${rkg(rm.pc,0.62)} kg\nFront Squat: 3x5 @ ${rkg(rm.fs,0.62)} kg`
+      },
+      met: {
+        Rx: `3 Rondas For Time:\n• 400m Remo (o Run si Aquiles OK)\n• 15 Front Squats (${rkg(rm.fs,0.50)} kg)\n• 12 Box Jump Overs (60 cm)`,
+        INT: `3 Rondas For Time:\n• 400m Remo / 800m Bike\n• 12 Front Squats (${rkg(rm.fs,0.42)} kg)\n• 10 Box Step-Ups / Jumps`,
+        ESC: `3 Rondas For Time:\n• 350m Remo / 700m Bike\n• 12 Goblet Squats\n• 10 Box Step-Ups`
+      }
+    },
+    {
+      title: "Día 4 · HSPU Estrictos + Deadlift + Motor",
+      focus: "Potencia de empuje vertical y bisagra",
+      shoulderAlert: "En HSPU evita rebotar con la cabeza si notas tensión en cervicales/hombros; usa déficit solo si controlas la bajada.",
+      warm: WARM_PUSH,
+      gym: {
+        Rx: `• Strict HSPU: 4x4-5 (bajada controlada 2s)\n• Handstand Hold de cara a pared: 3x25s`,
+        INT: `• Strict HSPU (o 1 abmat extra): 4x3-4\n• Pike Push-Ups con pies en cajón: 3x6`,
+        ESC: `• Pike Push-Ups en suelo: 4x8\n• Z-Press con mancuernas ligeras: 3x10`
+      },
+      str: {
+        Rx: `Deadlift: 5x3 @ ${rkg(rm.dl,0.82)} kg\nStrict Press: 4x5 @ ${rkg(rm.sp,0.75)} kg`,
+        INT: `Deadlift: 4x4 @ ${rkg(rm.dl,0.74)} kg\nStrict Press: 4x6 @ ${rkg(rm.sp,0.68)} kg`,
+        ESC: `Deadlift: 4x5 @ ${rkg(rm.dl,0.62)} kg\nStrict Press: 3x8 @ ${rkg(rm.sp,0.60)} kg`
+      },
+      met: {
+        Rx: `For Time (cap 14'):\n21 - 15 - 9:\n• Deadlift (${rkg(rm.dl,0.55)} kg)\n• Strict / Kipping HSPU\nEntre rondas: 40 DU`,
+        INT: `For Time (cap 14'):\n21 - 15 - 9:\n• Deadlift (${rkg(rm.dl,0.48)} kg)\n• HSPU con abmat / Pike Push-Up\nEntre rondas: 30 DU`,
+        ESC: `For Time (cap 14'):\n15 - 12 - 9:\n• Deadlift (${rkg(rm.dl,0.38)} kg)\n• Push-Ups / Pike en suelo\nEntre rondas: 40 Single Unders`
+      }
+    },
+    {
+      title: "Día 5 · Día Skill Muscle-Up + Híbrido",
+      focus: "Transición a Bar/Ring Muscle-Up y resistencia",
+      shoulderAlert: "Día clave técnico: calidad absoluta en cada repetición, parar antes de que se ensucie la forma.",
+      warm: WARM_PULL,
+      gym: {
+        Rx: `• Pull-over / Jumping Bar Muscle-Up + transición con banda: 5x3\n• Ring False Grip Rows (tirar al pecho alto): 4x5`,
+        INT: `• Chest-to-Bar pull-ups explosivos (cadera activa): 5x3\n• Ring Rows en falso agarre: 4x6`,
+        ESC: `• Kipping swing / Scapular pulls con pausa: 5x5\n• Ring Rows inclinados: 4x8`
+      },
+      str: {
+        Rx: `Complex Halterofilia (técnico, 12' EMOM):\n1 Power Clean + 1 Front Squat + 1 Push Jerk @ ${rkg(rm.pc,0.72)} kg`,
+        INT: `12' EMOM (técnico):\n1 Power Clean + 1 Push Jerk @ ${rkg(rm.pc,0.65)} kg`,
+        ESC: `12' EMOM (técnico):\n2 Hang Power Clean @ ${rkg(rm.pc,0.55)} kg`
+      },
+      met: {
+        Rx: `20' Zona 3 / Chipper controlado:\n• 500m Remo -> 30 Wall Balls (9 kg) -> 20 Cal BikeErg -> 15 Burpees sobre barra -> 200m Farmer Carry`,
+        INT: `20' Zona 3:\n• 500m Remo -> 25 Wall Balls (6 kg) -> 18 Cal BikeErg -> 12 Burpees -> 150m Farmer Carry`,
+        ESC: `18' Zona 2-3:\n• 400m Remo -> 20 Wall Balls (4-6 kg) -> 15 Cal BikeErg -> 10 Burpees sin salto -> 100m Carry`
+      }
+    }
   ];
-  return plans[idx%plans.length];
+}
+
+function applyPreset(n){
+  if(n===3) st.avail=[true,false,true,false,true,false,false];
+  if(n===4) st.avail=[true,true,false,true,true,false,false];
+  if(n===5) st.avail=[true,true,false,true,true,true,false];
+  save(); render();
+}
+function showTab(t,btn){
+  ["wod","timer","rm"].forEach(x=>document.getElementById("tab-"+x).style.display=x===t?"block":"none");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  if(t==="rm") loadRmForm();
 }
 function render(){
-  const lc = document.getElementById("levelChips");
-  lc.innerHTML = ["RX","INT","SCA"].map(l=>`<button class="chip ${st.level===l?"active":""}" onclick="st.level='${l}';save();render();">${l}</button>`).join("");
-  const dc = document.getElementById("dayChips");
-  dc.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[i]=!st.avail[i];save();render();">${d}</button>`).join("");
-  const ds = document.getElementById("daySelector");
-  ds.innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};render();">${d} ${st.avail[i]?"":"(Desc.)"}</button>`).join("");
+  const gl = document.getElementById("globalLevelChips");
+  gl.innerHTML = ["Rx","INT","ESC"].map(l=>`<button class="chip chip-level ${st.level===l?"active":""}" data-lvl="${l}" onclick="st.level='${l}';save();render();">${l}</button>`).join("");
+  document.getElementById("dayAvailChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[${i}]=!st.avail[${i}];save();render();">${d}</button>`).join("");
+  document.getElementById("daySelectChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};render();">${d}${st.avail[i]?"":" · Desc"}</button>`).join("");
+
   const sc = document.getElementById("sessionCard");
   if(!st.avail[st.activeDay]){
-    sc.innerHTML = `<strong>Día de descanso (${DAYS[st.activeDay]})</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar hoy.</div>`;
+    sc.innerHTML = `<strong>${DAYS[st.activeDay]} · Día de descanso / recuperación</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar. Sugerencia: movilidad de hombro/cadera suave 10 min o caminata.</div>`;
     return;
   }
-  const p = buildSession(st.activeDay);
-  sc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${DAYS[st.activeDay]} · ${p.t}</strong><span class="chip active">${st.level}</span></div>`+
-    `<div class="block"><div class="muted">CALENTAMIENTO (CON ESCÁPULA/HOMBRO)</div><div style="font-size:13px;margin-top:4px;">${p.w}</div></div>`+
-    p.b.map(x=>`<div class="block"><div class="muted">${x[0].toUpperCase()}</div><div style="font-size:13px;margin-top:4px;">${x[1]}</div></div>`).join("");
+  const activeIndices = st.avail.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  const pos = activeIndices.indexOf(st.activeDay);
+  const sessions = buildSessions();
+  const s = sessions[pos % sessions.length];
+  const doneKey = `${st.activeDay}_${st.level}`;
+  const isDone = !!st.done[doneKey];
+
+  sc.innerHTML = `
+    <div class="row-between">
+      <div>
+        <strong style="font-size:15px;">${s.title}</strong>
+        <div class="muted">${s.focus} · Nivel <strong>${st.level}</strong></div>
+      </div>
+      <button class="btn ${isDone?"":"btn-primary"}" onclick="st.done['${doneKey}']=!st.done['${doneKey}'];save();render();">${isDone?"✓ Hecha":"Marcar hecha"}</button>
+    </div>
+    <div class="alert-shoulder">⚠️ ${s.shoulderAlert}</div>
+    <div class="block b-warm"><div class="b-tag"><span>🔥 Calentamiento Específico (14 min)</span><span>Hombro seguro</span></div><div class="b-body">${s.warm}</div></div>
+    <div class="block b-gym"><div class="b-tag"><span>🤸 Gimnásticos / Progresión Muscle-Up</span><span>${st.level}</span></div><div class="b-body">${s.gym[st.level]}</div></div>
+    <div class="block b-str"><div class="b-tag"><span>🏋️ Fuerza / Halterofilia (% de tu 1RM)</span><span>${st.level}</span></div><div class="b-body">${s.str[st.level]}</div></div>
+    <div class="block b-met"><div class="b-tag"><span>⚡ Metcon / Acondicionamiento</span><span>${st.level}</span></div><div class="b-body">${s.met[st.level]}</div></div>
+  `;
 }
+function loadRmForm(){
+  Object.keys(DEFAULT_RM).forEach(k=>{ document.getElementById("rm_"+k).value = st.rm[k]; });
+  document.getElementById("pctRef").innerHTML = [0.6,0.7,0.75,0.8,0.85,0.9].map(p=>`<span class="pct-pill"><strong>${Math.round(p*100)}%</strong> BS ${rkg(st.rm.bs,p)} · DL ${rkg(st.rm.dl,p)} · CJ ${rkg(st.rm.cj,p)} · SN ${rkg(st.rm.sn,p)}</span>`).join("");
+}
+function updateRm(k,v){ st.rm[k]=Number(v)||DEFAULT_RM[k]; save(); loadRmForm(); render(); }
+
 let sec=0, iv=null;
 function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
 function setTimer(s){ pauseTimer(); sec=s; timerDisp.textContent=fmt(sec); }
 function startTimer(){ if(iv)return; iv=setInterval(()=>{ sec++; timerDisp.textContent=fmt(sec); },1000); }
 function pauseTimer(){ clearInterval(iv); iv=null; }
 function resetTimer(){ pauseTimer(); sec=0; timerDisp.textContent="00:00"; }
-function loadRm(){ rmSq.value=st.rm.sq; rmDl.value=st.rm.dl; rmCj.value=st.rm.cj; rmSn.value=st.rm.sn; }
-function saveRm(){ st.rm={sq:Number(rmSq.value)||120,dl:Number(rmDl.value)||150,cj:Number(rmCj.value)||85,sn:Number(rmSn.value)||65}; save(); render(); }
-loadRm(); render();
+
+loadRmForm();
+render();
 </script>
 <script>
 if("serviceWorker" in navigator){
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
 </script>
 </body>
