@@ -42,19 +42,19 @@
 <header>
   <div class="brand">
     <div class="badge">KP</div>
-    <div><div style="font-weight:900;font-size:15px;">KINETIX PRO</div><div class="muted">Calistenia · Movilidad · Estiramientos</div></div>
+    <div><div style="font-weight:900;font-size:15px;">KINETIX PRO</div><div class="muted">Movilidad Luka · Fuerza Romaz · Flexibilidad</div></div>
   </div>
   <div class="chips" id="levelChips" style="margin:0;"></div>
 </header>
 <main>
   <section id="tab-plan">
     <div class="card">
-      <strong style="font-size:13px;">Pilares Kinetix</strong>
+      <strong style="font-size:13px;">Estilo de sesión diaria</strong>
       <div class="muted" style="margin-top:6px;line-height:1.55;">
-        🌊 <strong>Luka Moves</strong> — flujo contemporáneo y locomoción animal.<br>
-        🤸 <strong>Nikolay Skrypnik</strong> — compresión e invertidas.<br>
-        🦈 <strong>Kristov Shark</strong> — acondicionamiento explosivo para grappling/combate.<br>
-        Base común: calistenia progresiva, movilidad y estiramientos en cada sesión.
+        🌊 <strong>Luka Moves</strong> — movilidad y apertura de cadera al inicio.<br>
+        ⚡ <strong>Romazfit</strong> — circuito de cuerpo completo en casa, intervalos cortos.<br>
+        🧘 <strong>Cierre</strong> — core, postura y flexibilidad siempre.<br>
+        Cada día cambia el énfasis, pero la estructura es la misma. Solo esterilla, silla y dos botellas.
       </div>
     </div>
     <div class="card">
@@ -106,9 +106,9 @@
 </nav>
 <script>
 const DAYS = ["L","M","X","J","V","S","D"];
-const KEY = "suite_train_kinetix_v2";
+const KEY = "suite_train_kinetix_v3";
 let st = JSON.parse(localStorage.getItem(KEY)||"null") || {
-  level: 2, week: 1, dur: 60,
+  level: 2, week: 1, dur: 45,
   avail: [true,true,false,true,true,true,false],
   activeDay: 0
 };
@@ -131,43 +131,48 @@ function rounds(){ return st.dur<=30?2:st.dur<=45?3:st.dur<=60?4:5; }
 
 /* Cada día: pilar principal + calistenia + movilidad/estiramientos siempre. */
 const PLANS = [
- {t:"Flujo & Locomoción", pillar:"🌊 LUKA MOVES", blocks:[
-   ["Movilidad de entrada",[["Respiración 90/90 + gato-vaca",["1'","1'","1'","1'"]],["Cadera 90/90 con rotaciones",["6/lado","8/lado","10/lado","10/lado"]],["World's Greatest Stretch",["4/lado","5/lado","6/lado","6/lado"]]]],
-   ["Locomoción animal",[["Bear crawl (oso) adelante/atrás",["20 m","30 m","40 m","40 m"]],["Crab walk (cangrejo)",["15 m","20 m","30 m","30 m"]],["Beast to crab transitions",["6","8","10","12"]],["Ape walk lateral",["10 m/lado","15 m/lado","20 m/lado","20 m/lado"]]]],
-   ["Flujo contemporáneo",[["Wave unload → beast → crab reach",["4","6","8","10"]],["Underswitch con pausa",["6","8","10","12"]],["Flow libre encadenado",["1'","90s","2'","2'"]]]],
-   ["Estiramientos de cierre",[["Pancake asistido",["45s","60s","75s","90s"]],["Couch stretch",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Pecho en marco de puerta",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ {t:"Cuerpo completo A", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
+   ["1 · Movilidad Luka",[["Flexión adelante piernas abiertas + balanceo",['30s', '45s', '45s', '60s']],["Sentadilla profunda asistida con silla",['30s', '45s', '45s', '60s']],["Cossack suave",['20s/lado', '30s/lado', '30s/lado', '40s/lado']],["Zancada profunda + rotación torácica",['4/lado', '5/lado', '6/lado', '6/lado']],["90/90 de cadera",['4/lado', '6/lado', '8/lado', '8/lado']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla",['25s', '35s', '40s', '45s']],["Flexiones (manos elevadas si hace falta)",['25s', '35s', '40s', '45s']],["Puente de glúteo a una pierna alterno",['25s', '35s', '40s', '45s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Zancada atrás alterna",['25s', '35s', '40s', '45s']],["Press de pecho en suelo con botellas",['25s', '35s', '40s', '45s']],["Plancha con toque de hombro",['20s', '30s', '35s', '40s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Compresión & Invertidas", pillar:"🤸 NIKOLAY SKRYPNIK", blocks:[
-   ["Movilidad de entrada",[["Muñecas: círculos, flexión y extensión con carga parcial",["1'","1'","1'","1'"]],["Hombro: dislocates con banda/palo",["10","12","15","15"]],["Flexión de cadera activa de pie",["8/lado","10/lado","12/lado","12/lado"]]]],
-   ["Compresión",[["Pike compression lifts (sentado)",["6","8","10","12"]],["Straddle compression lifts",["6","8","10","12"]],["L-sit / tuck sit en suelo",["10s","20s","30s","40s"]],["Pancake activo con alcance",["30s","45s","60s","75s"]]]],
-   ["Invertidas",[["Wall handstand (pecho a pared)",["20s","30s","45s","60s"]],["Shoulder taps en pared",["6","10","14","18"]],["Pike push-ups",["5","8","10","12"]],["Handstand libre / con compañero",["10s","20s","30s","45s"]]]],
-   ["Estiramientos de cierre",[["Isquios: pike pasivo",["60s","75s","90s","90s"]],["Dorsal en pared / child pose",["45s","60s","75s","90s"]],["Antebrazo flexores/extensores",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ {t:"Empuje + cadera", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
+   ["1 · Movilidad Luka",[["World's Greatest Stretch",['3/lado', '4/lado', '5/lado', '5/lado']],["Rana suave sin forzar",['30s', '45s', '60s', '60s']],["Gato-camello + extensión torácica en silla",['6', '8', '10', '10']],["Círculos de cadera en cuadrupedia",['4/lado', '6/lado', '8/lado', '8/lado']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Flexiones",['25s', '35s', '40s', '45s']],["Sentadilla profunda asistida",['25s', '35s', '40s', '45s']],["Fondos entre sillas (rango cómodo)",['20s', '30s', '35s', '40s']],["Puente de glúteo con pausa arriba",['25s', '35s', '40s', '45s']],["Press de pecho en suelo con botellas",['25s', '35s', '40s', '45s']],["Zancada lateral alterna",['25s', '35s', '40s', '45s']],["Bear crawl corto adelante/atrás",['20s', '30s', '35s', '40s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Descanso activo", pillar:"🧘 MOVILIDAD", blocks:[
-   ["Movilidad suave",[["Caminata nasal",["15'","20'","25'","30'"]],["Movilidad articular completa (CARs)",["5/articulación","5/articulación","8/articulación","8/articulación"]],["Estiramientos largos: cadera, isquios, dorsal, pecho",["30s c/u","45s c/u","60s c/u","60s c/u"]]]]
+ {t:"Movilidad + fuerza suave", pillar:"🧘 LUKA SUAVE × ⚡ ROMAZ LIGERO", blocks:[
+   ["1 · Movilidad Luka",[["Respiración 90/90",['60s', '60s', '90s', '90s']],["CARs de cadera y hombro",['3/articulación', '5/articulación', '5/articulación', '6/articulación']],["90/90 + pancake dinámico",['4/lado', '6/lado', '8/lado', '8/lado']],["Sentadilla profunda con apoyo",['30s', '45s', '60s', '60s']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla lenta",['25s', '30s', '35s', '40s']],["Flexiones con manos elevadas",['25s', '30s', '35s', '40s']],["Remo prono con botellas ligero",['25s', '30s', '35s', '40s']],["Puente de glúteo",['25s', '30s', '35s', '40s']],["Marcha en el sitio con rodillas altas suaves",['30s', '40s', '45s', '60s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Explosivo Grappling", pillar:"🦈 KRISTOV SHARK", blocks:[
-   ["Movilidad de entrada",[["Skipping + cambios de dirección",["1'","1'","90s","90s"]],["Cuello isométrico 4 direcciones",["10s c/u","15s c/u","20s c/u","20s c/u"]],["Cadera: rockbacks + 90/90",["6/lado","8/lado","10/lado","10/lado"]]]],
-   ["Acondicionamiento explosivo",[["Sprawls con salto",["6","8","10","12"]],["Cambios de nivel + penetration step",["6/lado","8/lado","10/lado","12/lado"]],["Turkish get-up (peso ligero)",["3/lado","4/lado","5/lado","5/lado"]],["Bear hug carry / sandbag carry",["20 m","30 m","40 m","40 m"]]]],
-   ["Calistenia de agarre y tirón",[["Dominadas estrictas / remo en anillas",["5","8","10","12"]],["Dead hang",["20s","30s","45s","60s"]],["Toalla hang / agarre alterno",["10s","20s","30s","40s"]]]],
-   ["Estiramientos de cierre",[["Piriforme / glúteo",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Flexor de cadera con alcance",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Respiración diafragmática tumbado",["1'","90s","2'","2'"]]]]
+ {t:"Tirón + pierna", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
+   ["1 · Movilidad Luka",[["Zancada profunda + rotación",['4/lado', '5/lado', '6/lado', '6/lado']],["Cossack con apoyo",['20s/lado', '30s/lado', '30s/lado', '40s/lado']],["Apertura de pecho en puerta",['20s/lado', '30s/lado', '30s/lado', '45s/lado']],["Muñecas y hombros",['45s', '60s', '60s', '60s']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Sentadilla búlgara asistida",['20s/lado', '30s/lado', '35s/lado', '40s/lado']],["Prone Y-T-W sin peso",['20s', '30s', '35s', '40s']],["Peso muerto rumano a una pierna asistido",['20s/lado', '30s/lado', '35s/lado', '40s/lado']],["Flexiones",['25s', '35s', '40s', '45s']],["Dead hang / agarre en marco si tienes barra",['15s', '20s', '30s', '40s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Calistenia Fuerza", pillar:"💪 CALISTENIA", blocks:[
-   ["Movilidad de entrada",[["Escápulas: protracción/retracción en cuadrupedia",["8","10","12","12"]],["Hombro: band pull-aparts",["12","15","20","20"]],["Sentadilla profunda con pausa",["30s","45s","60s","60s"]]]],
-   ["Empuje",[["Flexiones (variante según nivel)",["8","12","15","20"]],["Fondos en paralelas/anillas",["5","8","10","12"]],["Pike push-ups / HSPU pared",["4","6","8","10"]]]],
-   ["Tirón",[["Dominadas / remo horizontal",["5","8","10","12"]],["Remo en anillas pies elevados",["6","10","12","15"]],["Face pulls con banda",["12","15","20","20"]]]],
-   ["Pierna y core",[["Sentadilla búlgara",["6/lado","8/lado","10/lado","12/lado"]],["Nordic curl asistido / slider leg curl",["4","6","8","10"]],["Hollow hold",["20s","30s","45s","60s"]]]],
-   ["Estiramientos de cierre",[["Pecho y bíceps en pared",["30s/lado","45s/lado","60s/lado","60s/lado"]],["Cuádriceps de pie",["30s/lado","45s/lado","60s/lado","60s/lado"]]]]
+ {t:"Cuerpo completo B", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
+   ["1 · Movilidad Luka",[["Flexión adelante + sentadilla profunda alternas",['30s', '45s', '45s', '60s']],["90/90 con alcance",['4/lado', '6/lado', '8/lado', '8/lado']],["Rana suave + rockbacks",['30s', '45s', '60s', '60s']],["Extensión torácica en silla",['6', '8', '10', '10']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Zancada atrás alterna",['25s', '35s', '40s', '45s']],["Flexiones Mike Tyson suaves / normales",['20s', '30s', '35s', '40s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Sentadilla a silla con pausa",['25s', '35s', '40s', '45s']],["Press de pecho en suelo",['25s', '35s', '40s', '45s']],["Puente a una pierna alterno",['25s', '35s', '40s', '45s']],["Plancha",['20s', '30s', '40s', '45s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Flujo + Invertidas (mixto)", pillar:"🌊🤸 LUKA × SKRYPNIK", blocks:[
-   ["Movilidad de entrada",[["Muñecas y hombros (rutina corta)",["1'","1'","1'","1'"]],["Cadera 90/90 + pancake dinámico",["6/lado","8/lado","10/lado","10/lado"]]]],
-   ["Flujo con invertida",[["Beast → underswitch → crab",["4","6","8","10"]],["Kick-up a pared desde flujo",["4","6","8","10"]],["Cartwheel / rondada suave",["4/lado","6/lado","8/lado","8/lado"]]]],
-   ["Compresión y control",[["L-sit / V-sit progresión",["10s","20s","30s","40s"]],["Straddle press negatives",["3","4","5","6"]]]],
-   ["Estiramientos de cierre",[["Split frontal asistido",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Puente / extensión torácica",["20s","30s","45s","60s"]]]]
+ {t:"Flujo + core", pillar:"🌊 LUKA FLOW × ⚡ ROMAZ", blocks:[
+   ["1 · Movilidad Luka",[["Beast a crab transitions suaves",['4', '6', '8', '10']],["Underswitch con pausa",['4', '6', '8', '10']],["Cadera 90/90",['4/lado', '6/lado', '8/lado', '8/lado']],["Sentadilla profunda + rotación",['4/lado', '5/lado', '6/lado', '6/lado']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Bear crawl",['20s', '30s', '35s', '40s']],["Flexiones",['25s', '35s', '40s', '45s']],["Sentadilla a silla",['25s', '35s', '40s', '45s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Crab reach alterno",['20s', '30s', '35s', '40s']],["Puente de glúteo",['25s', '35s', '40s', '45s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
  ]},
- {t:"Recuperación & Estiramientos", pillar:"🧘 MOVILIDAD", blocks:[
-   ["Estiramientos largos",[["Pancake + pike alternos",["60s","90s","2'","2'"]],["Couch stretch + piriforme",["45s/lado","60s/lado","75s/lado","90s/lado"]],["Dorsal, pecho y cuello",["30s c/u","45s c/u","60s c/u","60s c/u"]],["Respiración y descarga",["2'","3'","4'","5'"]]]]
- ]}
+ {t:"Recuperación activa", pillar:"🧘 MOVILIDAD + FLEXIBILIDAD", blocks:[
+   ["1 · Movilidad Luka",[["Caminata nasal",["10'", "15'", "20'", "20'"]],["Movilidad articular completa",['3/articulación', '5/articulación', '5/articulación', '6/articulación']],["90/90 y rana suave",['30s', '45s', '60s', '60s']],["Gato-camello",['6', '8', '10', '10']]]],
+   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla muy suave",['20s', '25s', '30s', '30s']],["Flexiones en pared / manos elevadas",['20s', '25s', '30s', '30s']],["Remo prono sin peso",['20s', '25s', '30s', '30s']],["Puente de glúteo",['20s', '25s', '30s', '30s']]]],
+   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
+   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
+ ]},
 ];
 
 function render(){
@@ -188,7 +193,7 @@ function render(){
     <div class="muted" style="margin-top:4px;">${rounds()} rondas por bloque principal · descanso 45-90s entre series · ajusta la variante a tu nivel N${st.level}.</div>`+
     p.blocks.map(b=>`<div class="block"><div class="muted" style="font-weight:900;">${b[0].toUpperCase()}</div>`+
       b[1].map(e=>`<div class="ex"><span>${e[0]}</span><span class="dose">${dose(e[1])}</span></div>`).join("")+`</div>`).join("")+
-    `<button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="showTab('timer',document.querySelectorAll('.nav-btn')[2]);intervals(40,20,${rounds()*2});">▶ Reproducir sesión (intervalos 40/20)</button>`;
+    `<button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="showTab('timer',document.querySelectorAll('.nav-btn')[2]);intervals(35,25,${rounds()*7});">▶ Reproducir circuito (35/25)</button>`;
 }
 
 /* --- Simulador biomecánico: fotogramas clave con figura articulada --- */
