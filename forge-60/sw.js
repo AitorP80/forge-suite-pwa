@@ -1,4 +1,4 @@
-const CACHE_NAME = "forge60-rx-v3";
+const CACHE_NAME = "forge60-rx-v3b";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-192.svg", "./icon-512.svg"];
 
 self.addEventListener("install", (event) => {
