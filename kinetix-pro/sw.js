@@ -1,4 +1,4 @@
-const CACHE_NAME = "forge-suite-v5";
+const CACHE_NAME = "kinetix-pro-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-192.svg", "./icon-512.svg"];
 
 self.addEventListener("install", (event) => {

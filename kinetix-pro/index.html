@@ -8,254 +8,218 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KINETIX PRO" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>KINETIX PRO</title>
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.svg" />
+  <title>KINETIX PRO — @lukamoves + @romazfit</title>
   <style>
-    :root { --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b82f6; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:84px; }
-    header { position:sticky; top:0; z-index:20; background:rgba(9,13,22,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+    :root {
+      --bg:#090d16; --surface:#111827; --surface-2:#1a2234; --border:#263147;
+      --text:#f3f4f6; --muted:#9ca3af; --accent:#3b82f6; --flow:#14b8a6; --full:#f97316;
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:88px; }
+    header { position:sticky; top:0; z-index:20; background:rgba(9,13,22,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .brand { display:flex; align-items:center; gap:10px; }
-    .badge { background:var(--accent); color:#090d16; font-weight:900; font-size:12px; padding:7px 9px; border-radius:10px; }
-    main { max-width:680px; margin:0 auto; padding:14px; }
+    .badge { background:linear-gradient(135deg,var(--flow),var(--accent)); color:#090d16; font-weight:900; font-size:12px; padding:7px 9px; border-radius:10px; }
+    main { max-width:700px; margin:0 auto; padding:14px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; }
     .muted { color:var(--muted); font-size:12px; }
     .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
-    .chip { padding:7px 11px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:800; font-size:12px; cursor:pointer; }
+    .chip { padding:6px 10px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:800; font-size:11px; cursor:pointer; }
     .chip.active { background:var(--accent); border-color:var(--accent); color:#090d16; }
-    .block { background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:11px; margin-top:8px; }
+    .part-card { border-radius:14px; padding:12px; margin-top:10px; background:var(--bg); border:1px solid var(--border); }
+    .part-flow { border-left:4px solid var(--flow); }
+    .part-full { border-left:4px solid var(--full); }
+    .part-tag { font-size:10px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase; }
+    .part-flow .part-tag { color:var(--flow); }
+    .part-full .part-tag { color:var(--full); }
+    .ex-item { padding:7px 0; border-bottom:1px solid rgba(38,49,71,0.55); font-size:13px; }
+    .ex-item:last-child { border-bottom:none; }
     .btn { background:var(--surface-2); color:var(--text); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer; }
     .btn-primary { background:var(--accent); border-color:var(--accent); color:#090d16; }
-    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(17,24,39,0.96); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:9px 4px calc(9px + env(safe-area-inset-bottom)); }
+    .timer-big { font-size:44px; font-weight:900; text-align:center; margin:10px 0; }
+    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:rgba(17,24,39,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:9px 4px calc(9px + env(safe-area-inset-bottom)); }
     .nav-btn { background:none; border:none; color:var(--muted); font-size:11px; font-weight:800; cursor:pointer; }
     .nav-btn.active { color:var(--accent); }
-    .timer-big { font-size:42px; font-weight:900; text-align:center; margin:8px 0; }
-    .ex { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; }
-    .ex:last-child { border-bottom:none; }
-    .dose { color:var(--accent); font-weight:800; white-space:nowrap; }
-    .pillar { font-size:11px; font-weight:900; letter-spacing:.06em; }
-    svg.fig { width:100%; max-width:300px; display:block; margin:0 auto; }
   </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <div class="badge">KP</div>
-    <div><div style="font-weight:900;font-size:15px;">KINETIX PRO</div><div class="muted">Movilidad Luka · Fuerza Romaz · Flexibilidad</div></div>
+    <div>
+      <div style="font-weight:900;font-size:15px;">KINETIX PRO</div>
+      <div class="muted">@lukamoves Movilidad · @romazfit Full Body</div>
+    </div>
   </div>
   <div class="chips" id="levelChips" style="margin:0;"></div>
 </header>
 <main>
   <section id="tab-plan">
     <div class="card">
-      <strong style="font-size:13px;">Estilo de sesión diaria</strong>
-      <div class="muted" style="margin-top:6px;line-height:1.55;">
-        🌊 <strong>Luka Moves</strong> — movilidad y apertura de cadera al inicio.<br>
-        ⚡ <strong>Romazfit</strong> — circuito de cuerpo completo en casa, intervalos cortos.<br>
-        🧘 <strong>Cierre</strong> — core, postura y flexibilidad siempre.<br>
-        Cada día cambia el énfasis, pero la estructura es la misma. Solo esterilla, silla y dos botellas.
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:13px;">Días disponibles</strong>
+        <div class="chips" id="tierChips" style="margin:0;"></div>
       </div>
+      <div class="chips" id="dayAvailChips"></div>
+      <div class="chips" id="daySelectChips" style="margin-top:10px;"></div>
     </div>
-    <div class="card">
-      <strong style="font-size:13px;">Semana del bloque</strong>
-      <div class="chips" id="weekChips"></div>
-      <strong style="font-size:13px;display:block;margin-top:12px;">Duración de la sesión</strong>
-      <div class="chips" id="durChips"></div>
-      <strong style="font-size:13px;display:block;margin-top:12px;">Días disponibles esta semana</strong>
-      <div class="chips" id="dayChips"></div>
-      <div class="chips" id="daySelector" style="margin-top:10px;"></div>
-    </div>
-    <div class="card" id="sessionCard"></div>
-  </section>
-
-  <section id="tab-sim" style="display:none;">
-    <div class="card">
-      <strong>Simulador biomecánico</strong>
-      <div class="muted" style="margin-top:4px;">Fotogramas clave de los patrones del día. Elige un patrón y reproduce la secuencia.</div>
-      <div class="chips" id="simChips"></div>
-      <div id="simStage" style="margin-top:10px;"></div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
-        <button class="btn btn-primary" onclick="playSim()">▶ Reproducir</button>
-        <button class="btn" onclick="stopSim()">⏸ Pausa</button>
-      </div>
-      <div class="muted" id="simCue" style="text-align:center;margin-top:8px;"></div>
-    </div>
+    <div class="card" id="workoutCard"></div>
   </section>
 
   <section id="tab-timer" style="display:none;">
     <div class="card" style="text-align:center;">
-      <div class="muted">REPRODUCTOR DE ENTRENAMIENTO</div>
-      <div class="timer-big" id="timerDisp">00:00</div>
-      <div class="muted" id="timerLabel">Cronómetro libre o intervalos de trabajo/descanso</div>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-        <button class="btn btn-primary" onclick="startTimer()">Iniciar</button>
-        <button class="btn" onclick="pauseTimer()">Pausa</button>
-        <button class="btn" onclick="resetTimer()">Reset</button>
-        <button class="btn" onclick="intervals(40,20,8)">40/20 ×8</button>
-        <button class="btn" onclick="intervals(30,30,10)">30/30 ×10</button>
-        <button class="btn" onclick="intervals(45,15,12)">45/15 ×12</button>
+      <div class="muted">CRONÓMETRO DE BLOQUES</div>
+      <div class="timer-big" id="tDisp">00:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startT()">Iniciar</button>
+        <button class="btn" onclick="pauseT()">Pausa</button>
+        <button class="btn" onclick="resetT()">Reset</button>
+        <button class="btn" onclick="setT(600)">Flujo 10'</button>
+        <button class="btn" onclick="setT(1500)">Full Body 25'</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-guide" style="display:none;">
+    <div class="card">
+      <strong>Estructura del sistema</strong>
+      <div class="part-card part-flow">
+        <div class="part-tag">Parte 1 · @lukamoves</div>
+        <div class="muted" style="margin-top:4px;">Movilidad activa, control escapular y de cadera, columna elástica y transiciones continuas en suelo para preparar tejidos sin picos articulares.</div>
+      </div>
+      <div class="part-card part-full">
+        <div class="part-tag">Parte 2 · @romazfit</div>
+        <div class="muted" style="margin-top:4px;">Trabajo de cuerpo entero con patrones compuestos (empuje, tracción, bisagra/pierna, core y acondicionamiento controlado), ajustable por nivel y días.</div>
       </div>
     </div>
   </section>
 </main>
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showTab('plan',this)">🤸 Sesión</button>
-  <button class="nav-btn" onclick="showTab('sim',this)">🦴 Simulador</button>
-  <button class="nav-btn" onclick="showTab('timer',this)">⏱️ Timer</button>
+  <button class="nav-btn active" onclick="openTab('plan',this)">⚡ Rutina</button>
+  <button class="nav-btn" onclick="openTab('timer',this)">⏱️ Timer</button>
+  <button class="nav-btn" onclick="openTab('guide',this)">🧭 Enfoque</button>
 </nav>
 <script>
 const DAYS = ["L","M","X","J","V","S","D"];
-const KEY = "suite_train_kinetix_v3";
+const KEY = "kinetix_pro_v3_state";
 let st = JSON.parse(localStorage.getItem(KEY)||"null") || {
-  level: 2, week: 1, dur: 45,
+  level: 4,
+  tier: "INT",
   avail: [true,true,false,true,true,true,false],
-  activeDay: 0
+  day: 0,
+  done: {}
 };
-function save(){ localStorage.setItem(KEY,JSON.stringify(st)); }
-function showTab(id,btn){ ["plan","sim","timer"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); if(id==="sim") renderSim(); }
-
-/* Escalado: N1 base, N2 intermedio, N3 avanzado, N4 élite.
-   La semana añade progresión: S1 técnica, S2 volumen, S3 intensidad, S4 descarga/test. */
-const WEEK_NOTE = {1:"Semana 1 · Técnica: rangos limpios, sin prisa, RPE 6-7.",
-                   2:"Semana 2 · Volumen: +1 serie o +15% de tiempo en cada bloque.",
-                   3:"Semana 3 · Intensidad: variante más dura o menos descanso, RPE 8-9.",
-                   4:"Semana 4 · Descarga y test: mitad de volumen, mide tu mejor marca en invertida/compresión."};
-function dose(base){ // base = [N1,N2,N3,N4]
-  let d = base[st.level-1];
-  if(st.week===2 && /^\d+s$/.test(d)) d = Math.round(parseInt(d)*1.15/5)*5 + "s";
-  if(st.week===4 && /^\d+s$/.test(d)) d = Math.max(10, Math.round(parseInt(d)/2/5)*5) + "s";
-  return d;
-}
-function rounds(){ return st.dur<=30?2:st.dur<=45?3:st.dur<=60?4:5; }
-
-/* Cada día: pilar principal + calistenia + movilidad/estiramientos siempre. */
-const PLANS = [
- {t:"Cuerpo completo A", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
-   ["1 · Movilidad Luka",[["Flexión adelante piernas abiertas + balanceo",['30s', '45s', '45s', '60s']],["Sentadilla profunda asistida con silla",['30s', '45s', '45s', '60s']],["Cossack suave",['20s/lado', '30s/lado', '30s/lado', '40s/lado']],["Zancada profunda + rotación torácica",['4/lado', '5/lado', '6/lado', '6/lado']],["90/90 de cadera",['4/lado', '6/lado', '8/lado', '8/lado']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla",['25s', '35s', '40s', '45s']],["Flexiones (manos elevadas si hace falta)",['25s', '35s', '40s', '45s']],["Puente de glúteo a una pierna alterno",['25s', '35s', '40s', '45s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Zancada atrás alterna",['25s', '35s', '40s', '45s']],["Press de pecho en suelo con botellas",['25s', '35s', '40s', '45s']],["Plancha con toque de hombro",['20s', '30s', '35s', '40s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Empuje + cadera", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
-   ["1 · Movilidad Luka",[["World's Greatest Stretch",['3/lado', '4/lado', '5/lado', '5/lado']],["Rana suave sin forzar",['30s', '45s', '60s', '60s']],["Gato-camello + extensión torácica en silla",['6', '8', '10', '10']],["Círculos de cadera en cuadrupedia",['4/lado', '6/lado', '8/lado', '8/lado']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Flexiones",['25s', '35s', '40s', '45s']],["Sentadilla profunda asistida",['25s', '35s', '40s', '45s']],["Fondos entre sillas (rango cómodo)",['20s', '30s', '35s', '40s']],["Puente de glúteo con pausa arriba",['25s', '35s', '40s', '45s']],["Press de pecho en suelo con botellas",['25s', '35s', '40s', '45s']],["Zancada lateral alterna",['25s', '35s', '40s', '45s']],["Bear crawl corto adelante/atrás",['20s', '30s', '35s', '40s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Movilidad + fuerza suave", pillar:"🧘 LUKA SUAVE × ⚡ ROMAZ LIGERO", blocks:[
-   ["1 · Movilidad Luka",[["Respiración 90/90",['60s', '60s', '90s', '90s']],["CARs de cadera y hombro",['3/articulación', '5/articulación', '5/articulación', '6/articulación']],["90/90 + pancake dinámico",['4/lado', '6/lado', '8/lado', '8/lado']],["Sentadilla profunda con apoyo",['30s', '45s', '60s', '60s']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla lenta",['25s', '30s', '35s', '40s']],["Flexiones con manos elevadas",['25s', '30s', '35s', '40s']],["Remo prono con botellas ligero",['25s', '30s', '35s', '40s']],["Puente de glúteo",['25s', '30s', '35s', '40s']],["Marcha en el sitio con rodillas altas suaves",['30s', '40s', '45s', '60s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Tirón + pierna", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
-   ["1 · Movilidad Luka",[["Zancada profunda + rotación",['4/lado', '5/lado', '6/lado', '6/lado']],["Cossack con apoyo",['20s/lado', '30s/lado', '30s/lado', '40s/lado']],["Apertura de pecho en puerta",['20s/lado', '30s/lado', '30s/lado', '45s/lado']],["Muñecas y hombros",['45s', '60s', '60s', '60s']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Sentadilla búlgara asistida",['20s/lado', '30s/lado', '35s/lado', '40s/lado']],["Prone Y-T-W sin peso",['20s', '30s', '35s', '40s']],["Peso muerto rumano a una pierna asistido",['20s/lado', '30s/lado', '35s/lado', '40s/lado']],["Flexiones",['25s', '35s', '40s', '45s']],["Dead hang / agarre en marco si tienes barra",['15s', '20s', '30s', '40s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Cuerpo completo B", pillar:"🌊 LUKA × ⚡ ROMAZ", blocks:[
-   ["1 · Movilidad Luka",[["Flexión adelante + sentadilla profunda alternas",['30s', '45s', '45s', '60s']],["90/90 con alcance",['4/lado', '6/lado', '8/lado', '8/lado']],["Rana suave + rockbacks",['30s', '45s', '60s', '60s']],["Extensión torácica en silla",['6', '8', '10', '10']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Zancada atrás alterna",['25s', '35s', '40s', '45s']],["Flexiones Mike Tyson suaves / normales",['20s', '30s', '35s', '40s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Sentadilla a silla con pausa",['25s', '35s', '40s', '45s']],["Press de pecho en suelo",['25s', '35s', '40s', '45s']],["Puente a una pierna alterno",['25s', '35s', '40s', '45s']],["Plancha",['20s', '30s', '40s', '45s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Flujo + core", pillar:"🌊 LUKA FLOW × ⚡ ROMAZ", blocks:[
-   ["1 · Movilidad Luka",[["Beast a crab transitions suaves",['4', '6', '8', '10']],["Underswitch con pausa",['4', '6', '8', '10']],["Cadera 90/90",['4/lado', '6/lado', '8/lado', '8/lado']],["Sentadilla profunda + rotación",['4/lado', '5/lado', '6/lado', '6/lado']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Bear crawl",['20s', '30s', '35s', '40s']],["Flexiones",['25s', '35s', '40s', '45s']],["Sentadilla a silla",['25s', '35s', '40s', '45s']],["Remo prono con botellas",['25s', '35s', '40s', '45s']],["Crab reach alterno",['20s', '30s', '35s', '40s']],["Puente de glúteo",['25s', '35s', '40s', '45s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
- {t:"Recuperación activa", pillar:"🧘 MOVILIDAD + FLEXIBILIDAD", blocks:[
-   ["1 · Movilidad Luka",[["Caminata nasal",["10'", "15'", "20'", "20'"]],["Movilidad articular completa",['3/articulación', '5/articulación', '5/articulación', '6/articulación']],["90/90 y rana suave",['30s', '45s', '60s', '60s']],["Gato-camello",['6', '8', '10', '10']]]],
-   ["2 · Circuito Romaz cuerpo completo (35s trabajo / 25s descanso)",[["Sentadilla a silla muy suave",['20s', '25s', '30s', '30s']],["Flexiones en pared / manos elevadas",['20s', '25s', '30s', '30s']],["Remo prono sin peso",['20s', '25s', '30s', '30s']],["Puente de glúteo",['20s', '25s', '30s', '30s']]]],
-   ["3 · Core y postura",[["Dead bug",['6/lado', '8/lado', '10/lado', '10/lado']],["Crunch corto",['8', '12', '15', '15']],["Elevación alterna de piernas",['6/lado', '8/lado', '10/lado', '10/lado']],["Prone Y-T-W",['4 c/u', '6 c/u', '8 c/u', '8 c/u']]]],
-   ["4 · Flexibilidad de cierre",[["Couch stretch",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pancake asistido",['45s', '60s', '75s', '90s']],["Pike con rodillas algo flexionadas",['30s', '45s', '60s', '60s']],["Figura 4 tumbado / paloma suave",['30s/lado', '45s/lado', '60s/lado', '60s/lado']],["Pecho en marco de puerta",['20s/lado', '30s/lado', '45s/lado', '45s/lado']],["Respiración diafragmática tumbado",['60s', '90s', '90s', "2'"]]]],
- ]},
+const SESSIONS = [
+  {
+    name: "Cadera & Empuje-Tracción Global",
+    dur: "55–60 min",
+    flowTitle: "Movilidad & Flujo (@lukamoves · 15–20 min)",
+    flow: [
+      "90/90 Hip Switches + Thoracic Reach — 2 vueltas lentas",
+      "Beast to Crab Reach + Shoulder Capsule Circles — 6/lado",
+      "Loaded Beast -> Wave Unlevitate -> Side Kickthrough — 3 ciclos controlados"
+    ],
+    fullTitle: "Cuerpo Entero (@romazfit · 35–40 min)",
+    full: [
+      "A. Sentadilla Goblet / Tempo Squat (3s bajada) — 4x6–8",
+      "B. Press Militar / Flexiones con pausa — 4x6–10",
+      "C. Remo en anillas o mancuerna apoyada — 4x8–12",
+      "D. Circuito 3 rondas: 12 RDL + 10 Burpees controlados + 40s Planche"
+    ]
+  },
+  {
+    name: "Columna, Hombro & Bisagra",
+    dur: "55 min",
+    flowTitle: "Movilidad & Flujo (@lukamoves · 15–20 min)",
+    flow: [
+      "Cat-Cow segmentado + Scapular Push-Ups en suelo — 2x8",
+      "Thread the Needle -> Puppy Pose activa — 45s/lado",
+      "A-Frame -> Scorpion Reach controlado -> Ape Transitions — 3 vueltas"
+    ],
+    fullTitle: "Cuerpo Entero (@romazfit · 35 min)",
+    full: [
+      "A. Peso muerto rumano (DB/KB/Barra) — 4x8",
+      "B. Dominadas estrictas o remadas invertidas — 4x6–10",
+      "C. Zancadas caminando / Split Squat — 3x8/pierna",
+      "D. EMOM 12': 10 KB Swings + 8 Dips + 30s Hollow Hold"
+    ]
+  },
+  {
+    name: "Rotaciones, Estabilidad & Motor",
+    dur: "50 min",
+    flowTitle: "Movilidad & Flujo (@lukamoves · 15 min)",
+    flow: [
+      "World's Greatest Stretch + Cossack Squat dinámico — 2x5/lado",
+      "Wrist Prep + Band Pull-Aparts + External Rotations — 2x15",
+      "Flow continuo: Falling Leaf -> Underswitch -> Table Bridge — 3 ciclos"
+    ],
+    fullTitle: "Cuerpo Entero (@romazfit · 35 min)",
+    full: [
+      "A. Thrusters o Clean & Press moderado — 4x6",
+      "B. Carry unilateral (Farmer / Suitcase) — 3x30m/lado",
+      "C. Push-up to Pike / Pike Push-Up — 3x8–12",
+      "D. Finisher: 4 rondas de 30s Remo/Bike + 30s Mountain Climbers"
+    ]
+  },
+  {
+    name: "Descarga Articular & Full Body Suave",
+    dur: "40 min",
+    flowTitle: "Movilidad & Flujo (@lukamoves · 18 min)",
+    flow: [
+      "Respiración diafragmática + 90/90 asistido — 3 min",
+      "Movilidad de tobillo en pared + apertura pectoral — 2x8/lado",
+      "Flujo lento sin cronómetro (Beast/Crab/Kickthrough) — 8 min"
+    ],
+    fullTitle: "Cuerpo Entero (@romazfit · 22 min)",
+    full: [
+      "A. Sentadilla al cajón suave — 3x10",
+      "B. Remo con goma o TRX — 3x12",
+      "C. Bird-Dog + Dead Bug controlados — 3x8/lado"
+    ]
+  }
 ];
-
+function save(){ localStorage.setItem(KEY,JSON.stringify(st)); }
+function openTab(id,btn){ ["plan","timer","guide"].forEach(x=>document.getElementById("tab-"+x).style.display=x===id?"block":"none"); document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
 function render(){
-  document.getElementById("levelChips").innerHTML = [1,2,3,4].map(n=>`<button class="chip ${st.level===n?"active":""}" onclick="st.level=${n};save();render();">N${n}</button>`).join("");
-  document.getElementById("weekChips").innerHTML = [1,2,3,4].map(n=>`<button class="chip ${st.week===n?"active":""}" onclick="st.week=${n};save();render();">S${n}</button>`).join("")+
-    `<div class="muted" style="width:100%;margin-top:4px;">${WEEK_NOTE[st.week]}</div>`;
-  document.getElementById("durChips").innerHTML = [30,45,60,90].map(n=>`<button class="chip ${st.dur===n?"active":""}" onclick="st.dur=${n};save();render();">${n}'</button>`).join("");
-  document.getElementById("dayChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[${i}]=!st.avail[${i}];save();render();">${d}</button>`).join("");
-  document.getElementById("daySelector").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.activeDay===i?"active":""}" onclick="st.activeDay=${i};save();render();">${d} ${st.avail[i]?"":"(Desc.)"}</button>`).join("");
-  const sc = document.getElementById("sessionCard");
-  if(!st.avail[st.activeDay]){
-    sc.innerHTML = `<strong>Día de descanso (${DAYS[st.activeDay]})</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres entrenar hoy. La movilidad suave de la sesión de recuperación siempre suma.</div>`;
+  document.getElementById("levelChips").innerHTML = [1,2,3,4,5,6,7].map(n=>`<button class="chip ${st.level===n?"active":""}" onclick="st.level=${n};save();render();">N${n}</button>`).join("");
+  document.getElementById("tierChips").innerHTML = ["SCA","INT","RX"].map(t=>`<button class="chip ${st.tier===t?"active":""}" onclick="st.tier='${t}';save();render();">${t}</button>`).join("");
+  document.getElementById("dayAvailChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.avail[i]?"active":""}" onclick="st.avail[i]=!st.avail[i];save();render();">${d}</button>`).join("");
+  document.getElementById("daySelectChips").innerHTML = DAYS.map((d,i)=>`<button class="chip ${st.day===i?"active":""}" onclick="st.day=${i};render();">${d} ${st.avail[i]?"":"· Desc"}</button>`).join("");
+  const card = document.getElementById("workoutCard");
+  if(!st.avail[st.day]){
+    card.innerHTML = `<strong>${DAYS[st.day]} · Día de descanso</strong><div class="muted" style="margin-top:6px;">Activa este día arriba si quieres generar la sesión @lukamoves + @romazfit.</div>`;
     return;
   }
-  const p = PLANS[st.activeDay];
-  sc.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${DAYS[st.activeDay]} · ${p.t}</strong><span class="chip active">N${st.level} · ${st.dur}'</span></div>
-    <div class="pillar" style="color:var(--accent);margin-top:4px;">${p.pillar}</div>
-    <div class="muted" style="margin-top:4px;">${rounds()} rondas por bloque principal · descanso 45-90s entre series · ajusta la variante a tu nivel N${st.level}.</div>`+
-    p.blocks.map(b=>`<div class="block"><div class="muted" style="font-weight:900;">${b[0].toUpperCase()}</div>`+
-      b[1].map(e=>`<div class="ex"><span>${e[0]}</span><span class="dose">${dose(e[1])}</span></div>`).join("")+`</div>`).join("")+
-    `<button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="showTab('timer',document.querySelectorAll('.nav-btn')[2]);intervals(35,25,${rounds()*7});">▶ Reproducir circuito (35/25)</button>`;
+  const s = SESSIONS[st.day % SESSIONS.length];
+  const keyDone = `${st.day}_${st.tier}_${st.level}`;
+  const isDone = !!st.done[keyDone];
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div><strong>${DAYS[st.day]} · ${s.name}</strong><div class="muted">${s.dur} · Nivel N${st.level} (${st.tier})</div></div>
+      <button class="btn ${isDone?"":"btn-primary"}" onclick="st.done['${keyDone}']=!st.done['${keyDone}'];save();render();">${isDone?"✓ Completada":"Marcar hecha"}</button>
+    </div>
+    <div class="part-card part-flow">
+      <div class="part-tag">${s.flowTitle}</div>
+      ${s.flow.map(x=>`<div class="ex-item">${x}</div>`).join("")}
+    </div>
+    <div class="part-card part-full">
+      <div class="part-tag">${s.fullTitle}</div>
+      ${s.full.map(x=>`<div class="ex-item">${x}</div>`).join("")}
+    </div>
+  `;
 }
-
-/* --- Simulador biomecánico: fotogramas clave con figura articulada --- */
-const SIMS = {
-  "Beast / Bear": {cue:"Cadera baja, rodillas a 2 cm del suelo, empuja el suelo y avanza cruzado (mano-pie contrarios).",
-    frames:[[50,30,50,55,30,80,70,80],[50,32,48,57,25,80,68,80],[50,30,52,55,32,80,75,80],[50,32,50,57,28,80,70,80]]},
-  "Crab Reach": {cue:"Desde cangrejo, eleva cadera y alcanza atrás con un brazo; mirada sigue la mano.",
-    frames:[[50,25,50,55,30,85,70,85],[55,28,52,55,30,85,70,85],[62,30,55,58,30,85,70,85],[55,28,52,55,30,85,70,85]]},
-  "Handstand": {cue:"Manos a ancho de hombros, empuja fuerte, costillas dentro, glúteo activo: línea recta muñeca-cadera-talón.",
-    frames:[[50,85,50,55,35,15,65,15],[50,85,50,55,42,12,58,12],[50,85,50,55,48,10,52,10],[50,85,50,55,42,12,58,12]]},
-  "Pike Compression": {cue:"Pierna recta, flexión activa de cadera sin redondear la lumbar; eleva y aguanta 2s arriba.",
-    frames:[[35,70,35,45,35,90,35,90],[35,70,38,45,55,75,55,75],[35,70,40,45,70,62,70,62],[35,70,38,45,55,75,55,75]]},
-  "Sprawl": {cue:"Cadera atrás y abajo, pecho al suelo sin caer, recupera de pie en guardia.",
-    frames:[[50,20,50,50,35,90,65,90],[50,35,55,60,30,90,70,90],[50,60,60,75,25,90,75,90],[50,35,55,60,30,90,70,90]]}
-};
-let simName = "Beast / Bear", simFrame = 0, simIv = null;
-function figSVG(f){
-  const [hx,hy,sx,sy,lhx,lhy,rhx,rhy] = f;
-  return `<svg class="fig" viewBox="0 0 100 100">
-    <line x1="5" y1="92" x2="95" y2="92" stroke="#263147" stroke-width="1.5"/>
-    <circle cx="${hx}" cy="${hy}" r="6" fill="none" stroke="#f3f4f6" stroke-width="2.5"/>
-    <line x1="${hx}" y1="${hy+6}" x2="${sx}" y2="${sy}" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-    <line x1="${sx}" y1="${sy}" x2="${lhx}" y2="${lhy}" stroke="#f3f4f6" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="${sx}" y1="${sy}" x2="${rhx}" y2="${rhy}" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="${hx}" y1="${hy+6}" x2="${lhx-8}" y2="92" stroke="#f3f4f6" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="${hx}" y1="${hy+6}" x2="${rhx+8}" y2="92" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
-  </svg>`;
-}
-function renderSim(){
-  document.getElementById("simChips").innerHTML = Object.keys(SIMS).map(n=>`<button class="chip ${simName===n?"active":""}" onclick="simName='${n}';simFrame=0;renderSim();">${n}</button>`).join("");
-  document.getElementById("simStage").innerHTML = figSVG(SIMS[simName].frames[simFrame]);
-  document.getElementById("simCue").textContent = SIMS[simName].cue;
-}
-function playSim(){ stopSim(); simIv = setInterval(()=>{ simFrame=(simFrame+1)%SIMS[simName].frames.length; renderSim(); },650); }
-function stopSim(){ clearInterval(simIv); simIv=null; }
-
-/* --- Reproductor / cronómetro con intervalos y avisos --- */
-let sec=0, iv=null, mode="free", work=40, rest=20, left=0, phase="work";
+let sec=0, iv=null;
 function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
-function beep(f){ try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); const o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=f; o.connect(g); g.connect(ctx.destination); g.gain.value=0.15; o.start(); o.stop(ctx.currentTime+0.18);}catch(e){} if(navigator.vibrate) navigator.vibrate(120); }
-function show(){ document.getElementById("timerDisp").textContent=fmt(sec); }
-function intervals(w,r,n){ pauseTimer(); mode="int"; work=w; rest=r; left=n; phase="work"; sec=w;
-  document.getElementById("timerLabel").textContent=`Intervalos ${w}/${r} · quedan ${left} rondas · ¡A trabajar!`; show(); startTimer(); }
-function startTimer(){ if(iv)return; iv=setInterval(()=>{
-  if(mode==="free"){ sec++; show(); return; }
-  sec--; if(sec<=0){
-    if(phase==="work"){ phase="rest"; sec=rest; beep(440); document.getElementById("timerLabel").textContent=`Descanso · quedan ${left} rondas`; }
-    else { left--; if(left<=0){ pauseTimer(); sec=0; beep(880); document.getElementById("timerLabel").textContent="Sesión terminada. Estira y respira."; show(); return; }
-      phase="work"; sec=work; beep(880); document.getElementById("timerLabel").textContent=`¡A trabajar! · quedan ${left} rondas`; }
-  }
-  show();
-},1000); }
-function pauseTimer(){ clearInterval(iv); iv=null; }
-function resetTimer(){ pauseTimer(); mode="free"; sec=0; document.getElementById("timerLabel").textContent="Cronómetro libre o intervalos de trabajo/descanso"; show(); }
-
+function setT(s){ pauseT(); sec=s; tDisp.textContent=fmt(sec); }
+function startT(){ if(iv)return; iv=setInterval(()=>{ sec++; tDisp.textContent=fmt(sec); },1000); }
+function pauseT(){ clearInterval(iv); iv=null; }
+function resetT(){ pauseT(); sec=0; tDisp.textContent="00:00"; }
 render();
 </script>
 <script>
 if("serviceWorker" in navigator){
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").then(reg=>reg.update()).catch(() => {});
-  });
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
 </script>
 </body>
